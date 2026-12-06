@@ -38,6 +38,13 @@ of Simplify mesh, to replace it with its disconnected components. The parts stay
 in place and become individually selectable. See [Break Into Parts](BreakUp.md)
 for examples and how it differs from Ungroup.
 
+## Connecting shapes with a curved loft
+
+In Advanced mode, click **Bezier Loft** and pick two shape surfaces to create a
+curved transition between their cross-sections. You can start without selecting
+any shapes. See [Bezier Loft](BezierLoft.md) for the toolbar location, contact
+surface tips, and how the operation handles holes.
+
 ## Grouping and ungrouping
 
 Grouping combines multiple shapes into a single object. This is how you build complex models from simple parts.

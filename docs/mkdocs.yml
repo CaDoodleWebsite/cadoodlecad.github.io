@@ -28,10 +28,13 @@ nav:
     - Getting Started: tutorial/getting-started.md
     - Break Into Parts: tutorial/BreakUp.md
     - Simplify Mesh: tutorial/SimplifyMesh.md
+    - Bezier Loft: tutorial/BezierLoft.md
     - Keyboard Shortcuts: tutorial/KeyboardShortcuts.md
     - Tips & Shortcuts: tutorial/TipsAndShortcuts.md
     - Using the MCP Server: tutorial/UsingMCPServer.md
+    - Modeling and Scripts with MCP: tutorial/MCPScripting.md
   - Developer Information:
+    - MCP API Reference: developer/MCPReference.md
     - Adding New Example Objects: tutorial/AddNewExampleObjects.md
     - Theme Customization: tutorial/ThemeCustomization.md
     - Plugin Architecture: tutorial/PluginArchitecture.md
