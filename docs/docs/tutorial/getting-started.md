@@ -6,6 +6,8 @@ CaDoodle works with .doodle files. These files are stored on your local machine.
 
 ![CaDoodle Dashboard - Create File](../img/cadoodle_dashboard.gif)
 
+For a description of every button in the interface, see the [Interface Guide](InterfaceGuide.md).
+
 ## Creating your first shape
 
 Each new .doodle file launches as a clear workspace with a shape panel on the right side. To add a shape to your workspace, click on the shape in the panel. 

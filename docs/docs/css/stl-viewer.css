@@ -161,3 +161,35 @@
     scroll-behavior: auto;
   }
 }
+
+/* Interface guide button tables: icon column fixed width, icon left of the
+   name, name on one line, even spacing. The table is given extra width so
+   long names never spill into the description column. */
+.rst-content table {
+  width: 760px;
+  max-width: 100%;
+  table-layout: fixed;
+}
+
+.rst-content table td:first-child,
+.rst-content table th:first-child {
+  width: 300px;
+  min-width: 300px;
+  max-width: 300px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ui-button-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* Hide the empty column headers of the interface button tables. */
+.rst-content table th:empty {
+  display: none;
+}
