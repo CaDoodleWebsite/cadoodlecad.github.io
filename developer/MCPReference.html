@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://cadoodlecad.com/developer/MCPReference.html" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>MCP API Reference - CaDoodle CAD</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/stl-viewer.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "MCP API Reference";
+        var mkdocs_page_input_path = "developer/MCPReference.md";
+        var mkdocs_page_url = "/developer/MCPReference.html";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> CaDoodle CAD
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../landing.html">About CaDoodle CAD</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorial</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/getting-started.html">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/InterfaceGuide.html">Interface Guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/CSGOperations.html">CSG Operations (Hull, Intersect, XOR)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/ExtrudeBend.html">Extrude and Bend</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/FilletChamfer.html">Fillet and Chamfer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/PatternCopy.html">Pattern Copy</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/Mirror.html">Mirror</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/Cruise.html">Cruise</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/RulerWorkplane.html">Ruler and Workplane</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/HideShow.html">Hide and Show</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/RobotLab.html">Robot Lab</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/ConvertToExternalEditors.html">Convert to External Editors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/ImportExport.html">Import and Export</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/Timeline.html">Timeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/SettingsPage.html">Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/BreakUp.html">Break Into Parts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/SimplifyMesh.html">Simplify Mesh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/BezierLoft.html">Bezier Loft</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/KeyboardShortcuts.html">Keyboard Shortcuts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/TipsAndShortcuts.html">Tips & Shortcuts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/UsingMCPServer.html">Using the MCP Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/MCPScripting.html">Modeling and Scripts with MCP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Developer Information</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">MCP API Reference</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#transport-and-protocol">Transport and protocol</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#initialization">Initialization</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tool-calls-and-results">Tool calls and results</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#types-names-and-indexes">Types, names, and indexes</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#scene-and-selection-tools">Scene and selection tools</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#modeling-and-parameter-tools">Modeling and parameter tools</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#operation-discovery-and-invocation">Operation discovery and invocation</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#shared-operation-types-and-defaults">Shared operation types and defaults</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#modeling-transforms">Modeling transforms</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#general-operation-catalog">General operation catalog</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#robot-lab-operation-catalog">Robot Lab operation catalog</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#project-tools">Project tools</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#timeline-and-workplane-tools">Timeline and workplane tools</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#script-file-tools">Script file tools</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#camera-and-screenshot-tools">Camera and screenshot tools</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#integration-limits">Integration limits</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/AddNewExampleObjects.html">Adding New Example Objects</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/ThemeCustomization.html">Theme Customization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/PluginArchitecture.html">Plugin Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/CSGServer.html">CSG Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tutorial/where-are-my-files.html">Where Are My Files</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">CaDoodle CAD</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Developer Information</li>
+      <li class="breadcrumb-item active">MCP API Reference</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/CaDoodleWebsite/cadoodlecad.github.io/edit/main/docs/docs/developer/MCPReference.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="mcp-api-reference">MCP API reference</h1>
+<p>CaDoodle exposes 32 tools over MCP for scene inspection, modeling, scripts, projects, Robot Lab, and the 3D view. This reference describes the current server implementation. Use <a href="../tutorial/UsingMCPServer.html">MCP server setup</a> to connect and <a href="../tutorial/MCPScripting.html">MCP scripting</a> for the script workflow.</p>
+<p>Clients SHOULD refresh <code>tools/list</code> after reconnecting or updating CaDoodle. Call <code>get_operation_types</code> for the installed operation schemas instead of inferring parameters from UI labels.</p>
+<h2 id="transport-and-protocol">Transport and protocol</h2>
+<p>The endpoint is <code>http://127.0.0.1:&lt;port&gt;/mcp</code>. CaDoodle randomly selects the port on first start, persists it for later starts, and lets you change it in Settings. Use that configured port instead of assuming a fixed desktop default. After changing the port while the server is running, disable and re-enable the server to apply it. The server binds to IPv4 loopback and rejects non-loopback peers. It exposes host-local capabilities without authentication. Script and repository operations execute trusted code with the application's permissions; clients MUST obtain trusted source code before submitting it.</p>
+<table>
+<thead>
+<tr>
+<th>HTTP request</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /mcp</code></td>
+<td>UTF-8 JSON-RPC request; replies as <code>application/json; charset=utf-8</code></td>
+</tr>
+<tr>
+<td><code>GET /mcp</code></td>
+<td>HTTP 405; no SSE listener or event stream</td>
+</tr>
+<tr>
+<td><code>OPTIONS /mcp</code></td>
+<td>HTTP 204 with CORS headers</td>
+</tr>
+<tr>
+<td>Other methods on <code>/mcp</code></td>
+<td>HTTP 405, including <code>DELETE</code></td>
+</tr>
+<tr>
+<td><code>GET /</code></td>
+<td>Plain-text endpoint hint</td>
+</tr>
+</tbody>
+</table>
+<p>Send <code>Content-Type: application/json</code>. CORS allows any origin and the headers <code>Content-Type</code>, <code>Accept</code>, <code>Mcp-Session-Id</code>, and <code>MCP-Protocol-Version</code>. A single initialize request receives a generated <code>Mcp-Session-Id</code> response header, but subsequent requests are not checked against a session store. All clients operate on the same active application project. Tool calls are serialized across clients; UI activity can still cause a busy-project error.</p>
+<h3 id="initialization">Initialization</h3>
+<p>Request:</p>
+<pre><code class="language-json">{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-03-26&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;cad-integration&quot;,&quot;version&quot;:&quot;1.0&quot;}}}
+</code></pre>
+<p>The result includes <code>protocolVersion</code>, <code>capabilities: {"tools":{}}</code>, <code>serverInfo: {"name":"cadoodle","version":"1.0.0"}</code>, and an <code>instructions</code> string. Requested versions <code>2025-03-26</code> and <code>2024-11-05</code> are echoed. Other or omitted versions receive <code>2024-11-05</code>.</p>
+<p>Send the initialized notification after initialization:</p>
+<pre><code class="language-json">{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>JSON-RPC method</th>
+<th>Parameters and result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>initialize</code></td>
+<td>Negotiation as above</td>
+</tr>
+<tr>
+<td><code>notifications/initialized</code></td>
+<td>Ignored; no response body</td>
+</tr>
+<tr>
+<td><code>notifications/cancelled</code></td>
+<td>Ignored; does not cancel executing work</td>
+</tr>
+<tr>
+<td><code>ping</code></td>
+<td>Returns <code>{}</code></td>
+</tr>
+<tr>
+<td><code>tools/list</code></td>
+<td>Returns <code>{ "tools": [...] }</code>; each entry has <code>name</code>, <code>description</code>, <code>inputSchema</code>; no pagination</td>
+</tr>
+<tr>
+<td><code>tools/call</code></td>
+<td><code>name</code> and optional object <code>arguments</code>; returns tool content</td>
+</tr>
+</tbody>
+</table>
+<p>Resources, prompts, subscriptions, progress reporting, and other methods are not implemented. Unknown methods with an ID return JSON-RPC error <code>-32601</code>. Unknown notifications receive no response. A request with an ID but no method returns <code>-32600</code>. Supported request methods SHOULD always carry an ID; the implementation does not consistently suppress their replies when an ID is omitted.</p>
+<p>POST also accepts a JSON array of requests and returns an array of responses. A batch with no responses, or an ignored notification, receives HTTP 202 with no body. Normal JSON-RPC results and protocol errors use HTTP 200. A parsed non-object/non-array payload receives HTTP 400 with <code>-32700</code>; malformed JSON and exceptions in HTTP handling currently receive HTTP 500 with <code>-32603</code> instead of a uniform parse-error response.</p>
+<h3 id="tool-calls-and-results">Tool calls and results</h3>
+<pre><code class="language-json">{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;get_selected&quot;,&quot;arguments&quot;:{}}}
+</code></pre>
+<p>Example response when nothing is selected:</p>
+<pre><code class="language-json">{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;result&quot;:{&quot;content&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;{\&quot;selected\&quot;:[]}&quot;}]}}
+</code></pre>
+<p>Most tools return one text block containing serialized JSON. Parse <code>content[].text</code> as JSON for these results. <code>take_screenshot</code> can also return an image block. There is no <code>structuredContent</code> field or advertised output schema. Success normally omits <code>isError</code>, rather than setting it to <code>false</code>.</p>
+<p>Tool exceptions return a text message instead of JSON:</p>
+<pre><code class="language-json">{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:3,&quot;result&quot;:{&quot;content&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;Error: Unknown tool: unknown_tool&quot;}],&quot;isError&quot;:true}}
+</code></pre>
+<p>API failures commonly return JSON text containing <code>{"success":false,"error":"..."}</code> and set <code>result.isError</code> to <code>true</code>. Some inspection functions instead return an <code>error</code> field without <code>success:false</code>; these do <strong>not</strong> automatically set <code>isError</code>. <code>get_camera_state</code> can similarly return <code>success:true</code> with an error inside <code>camera</code>. Clients MUST check both the MCP error flag and the decoded payload before using a result. API-not-ready and missing-tool-name failures occur outside tool dispatch and return JSON-RPC <code>-32603</code>.</p>
+<h3 id="types-names-and-indexes">Types, names, and indexes</h3>
+<p>The tool tables below list the advertised input schema. “None” means an empty argument object. Required arguments have no default; optional defaults describe runtime behavior because tool schemas do not publish JSON Schema <code>default</code> values. Use JSON numbers for <code>number</code> and <code>integer</code>, JSON booleans for <code>boolean</code>, and arrays for <code>string[]</code>.</p>
+<p>Top-level tool schemas do not prohibit extra properties, and the dispatcher is not a general JSON Schema validator. Clients SHOULD send only advertised fields. In particular, modeling-operation schemas perform stricter validation than many other tools.</p>
+<ul>
+<li>A <strong>CSG name</strong> is the machine name returned by <code>get_csgs</code>, <code>get_current_state</code>, or <code>addedNames</code>. A user-defined display name is different.</li>
+<li>An <strong>operation index</strong> is a zero-based position in the timeline. Refresh indexes after insertion or deletion.</li>
+<li><code>operationId</code> and <code>sourceOperationId</code> are <strong>strings</strong> containing an index, such as <code>"3"</code>, or an operation name. Index strings are preferred.</li>
+<li><code>currentOperationIndex</code> is the kernel cursor, the number of applied operations. It is not the same coordinate as a zero-based operation index.</li>
+<li>Filesystem paths refer to the <strong>CaDoodle host</strong>, not the MCP client. No file upload/download transport is implied.</li>
+<li>Modeling translation is in millimeters; rotations are in degrees. Parameter database values have separate read/write semantics described below.</li>
+</ul>
+<h2 id="scene-and-selection-tools">Scene and selection tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Arguments</th>
+<th>Decoded result and behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_current_state</code></td>
+<td>None</td>
+<td><code>initialized</code>; when initialized, also <code>operationCount</code>, <code>currentOperationIndex</code>, <code>projectName</code>, <code>operations</code>, <code>csgs</code>. No top-level <code>success</code> field is required.</td>
+</tr>
+<tr>
+<td><code>get_csgs</code></td>
+<td>None</td>
+<td><code>success:true</code>, <code>csgs</code> with geometric details for the current timeline state</td>
+</tr>
+<tr>
+<td><code>get_selected</code></td>
+<td>None</td>
+<td><code>{ "selected": string[] }</code>, from the current UI selection snapshot</td>
+</tr>
+<tr>
+<td><code>select_csgs</code></td>
+<td>Required <code>names: string[]</code></td>
+<td>Queues replacement of UI selection; <code>[]</code> clears it. Returns <code>success</code>, <code>selected</code> echoing the input. Hidden objects and grouped members without always-show status are skipped. Use <code>get_selected</code> to confirm the resulting asynchronous selection.</td>
+</tr>
+</tbody>
+</table>
+<p><code>get_current_state.operations</code> entries contain <code>index</code>, <code>type</code>, optional <code>name</code>, and optional <code>addedNames</code>. Its <code>csgs</code> entries contain <code>name</code>, <code>isGroup</code>, <code>isInGroup</code>, <code>isHidden</code>, and <code>isLocked</code>.</p>
+<p><code>get_csgs.csgs</code> entries contain <code>name</code>, <code>isGroup</code>, <code>vertexCount</code>, <code>isHidden</code>, <code>isLocked</code>, and <code>isHole</code>. A group result has <code>groupName</code> equal to its name; a grouped member can have <code>inGroup:true</code> without a parent identifier. <code>bounds</code>, when available, contains <code>minX</code>, <code>minY</code>, <code>minZ</code>, <code>maxX</code>, <code>maxY</code>, <code>maxZ</code> from the CSG's axis-aligned bounds. Hidden and grouped objects can be present; this is not only the visible export list.</p>
+<h2 id="modeling-and-parameter-tools">Modeling and parameter tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Arguments</th>
+<th>Decoded result and behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_operation_types</code></td>
+<td>None</td>
+<td>Array of <code>{type, description, inputSchema}</code> for 35 supported operations; see the catalog below</td>
+</tr>
+<tr>
+<td><code>add_operation</code></td>
+<td>Required <code>operationType: string</code>; optional <code>params: object</code>, default <code>{}</code></td>
+<td>Creates and applies one operation; waits for its thread. Returns <code>success</code>, <code>operationType</code>, <code>addedNames</code>. Does not return an operation index.</td>
+</tr>
+<tr>
+<td><code>get_parameters</code></td>
+<td>Required <code>csgName: string</code></td>
+<td><code>success:true</code>, <code>parameters</code>, an object mapping full parameter keys to raw numeric database values or strings</td>
+</tr>
+<tr>
+<td><code>set_parameter</code></td>
+<td>Required <code>csgName: string</code>, <code>parameterName: string</code>, <code>value: string</code></td>
+<td>Sets a parameter and waits for regeneration/idle. Returns <code>success</code>, <code>csgName</code>, resolved full <code>parameterName</code>, applied <code>value</code>, <code>message</code>.</td>
+</tr>
+<tr>
+<td><code>set_bounds</code></td>
+<td>Required <code>csgName: string</code>; required numbers <code>minX</code>, <code>minY</code>, <code>minZ</code>, <code>maxX</code>, <code>maxY</code>, <code>maxZ</code></td>
+<td>Appends a <code>Resize</code> operation in the current workplane frame. Returns <code>success</code>, <code>csgName</code>, input <code>bounds</code>, <code>message</code>.</td>
+</tr>
+<tr>
+<td><code>get_shapes_palette</code></td>
+<td>None</td>
+<td><code>success:true</code>, <code>categories</code>, each with <code>category</code> and <code>items</code></td>
+</tr>
+<tr>
+<td><code>add_shape_by_name</code></td>
+<td>Required <code>name: string</code></td>
+<td>Fuzzy-matches a palette script basename or description and adds it at the current workplane. Returns <code>success</code>, <code>shapeName</code>, <code>git</code>, <code>file</code>, <code>addedNames</code>; attempts to select added objects.</td>
+</tr>
+<tr>
+<td><code>get_robot_options</code></td>
+<td>None</td>
+<td><code>success:true</code>, <code>limbs: string[]</code>, <code>controllers: string[]</code>; exact catalog choices for Robot Lab operations. May access the network.</td>
+</tr>
+</tbody>
+</table>
+<p><code>set_parameter.value</code> is advertised as a <strong>string</strong>, although runtime also accepts a JSON number. For schema-compatible requests, send numeric millimeters as a string, for example <code>"12.5"</code>. Numeric writes call the parameter's millimeter setter; numeric reads expose its raw integer <code>getValue()</code> representation, rather than a guaranteed millimeter conversion. Do not assume a numeric read can be written back unchanged as millimeters.</p>
+<p>Parameter names can be a full key or a unique suffix, including case-insensitive suffix matches. Ambiguous suffixes fail. Missing parameters can return an <code>available</code> list. Retrieve keys from the target's current geometry; they can change after regeneration. Fillet size/faces/up-down/inner-outer and pattern counts/spacing/radius are generated shape parameters, not extra <code>add_operation</code> fields.</p>
+<p><code>set_bounds</code> requires each maximum to be at least its minimum and rejects locked or non-scalable objects. Its bounds use the current workplane frame, while <code>get_csgs</code> reports direct CSG bounds; account for a rotated workplane instead of blindly copying bounds between these tools.</p>
+<p>The palette comes from the local cached shapes repository. Missing content can yield an empty category list. Items preserve repository metadata, commonly <code>git</code>, <code>file</code>, <code>description</code>, <code>order</code>, and <code>sweep</code>; they do not have a fixed shape schema. Fuzzy matching can select an unexpected item, so inspect <code>shapeName</code>, <code>git</code>, and <code>file</code>. Palette additions use <code>Sweep</code> for sweep entries and <code>AddFromScript</code> otherwise, with BOM prevention enabled.</p>
+<h3 id="operation-discovery-and-invocation">Operation discovery and invocation</h3>
+<p>Use the discovered <code>type</code> verbatim as <code>operationType</code>. The type reported by a timeline/kernel operation need not be the same public alias, particularly <code>Fillet</code>.</p>
+<pre><code class="language-json">{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:4,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;get_operation_types&quot;,&quot;arguments&quot;:{}}}
+</code></pre>
+<p>After obtaining an existing CSG name, a color operation has this shape. Replace <code>object-name</code> with that discovered name:</p>
+<pre><code class="language-json">{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:5,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;add_operation&quot;,&quot;arguments&quot;:{&quot;operationType&quot;:&quot;ToSolid&quot;,&quot;params&quot;:{&quot;names&quot;:[&quot;object-name&quot;],&quot;color&quot;:&quot;#3388cc&quot;}}}}
+</code></pre>
+<p>The dispatcher also merges operation fields supplied directly in <code>arguments</code>, with nested <code>params</code> taking precedence. Use the documented nested form for schema-compatible integrations. Unknown operation types, unknown operation parameter names, null parameter values, non-finite numbers, invalid enums, and fractional integer fields are rejected.</p>
+<h3 id="shared-operation-types-and-defaults">Shared operation types and defaults</h3>
+<p>The catalog uses these abbreviations:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>names</code></td>
+<td>For the 31 general modeling operations, a string or array of strings. This also applies to <code>bounds</code>, <code>toExtrude</code>, and <code>toFillet</code>.</td>
+</tr>
+<tr>
+<td><code>transform</code></td>
+<td>Object of optional numeric translation/rotation fields listed below; no extra keys</td>
+</tr>
+<tr>
+<td><code>alignment</code></td>
+<td>String enum <code>positive</code>, <code>negative</code>, <code>middle</code></td>
+</tr>
+<tr>
+<td><code>axis</code></td>
+<td>String enum <code>x</code>, <code>y</code>, <code>z</code></td>
+</tr>
+<tr>
+<td><code>pose</code></td>
+<td>Robot Lab object of optional numbers <code>x</code>, <code>y</code>, <code>z</code>, <code>tilt</code>, <code>azimuth</code>, <code>elevation</code>; omitted components are zero; no extra keys</td>
+</tr>
+</tbody>
+</table>
+<p>Every operation schema has <code>additionalProperties:false</code>. Fields are optional unless the catalog marks them required. Most general-operation <code>names</code> fields are optional in the schema, but the MCP layer does <strong>not</strong> fill them from UI selection. Pass target names explicitly for useful modeling results. Robot Lab is the exception: its omitted <code>names</code> uses the current selection.</p>
+<p>Optional values not explicitly defaulted below are left at the installed kernel operation's defaults. Discovery does not expose those defaults. The current kernel initializes these settings as follows; specify values when repeatable behavior across versions matters.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Current kernel defaults</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Group</code></td>
+<td><code>intersect:false</code>, <code>hull:false</code></td>
+</tr>
+<tr>
+<td><code>WireMeshView</code></td>
+<td><code>toMesh:false</code></td>
+</tr>
+<tr>
+<td><code>ExtrudeSurface</code></td>
+<td><code>sweep:false</code>, <code>defz:0</code>, <code>defrad:10</code>, <code>defstep:64</code>, <code>defangle:90</code>, <code>defSpiral:0</code></td>
+</tr>
+<tr>
+<td><code>Sweep</code></td>
+<td><code>defz:0</code>, <code>defrad:10</code>, <code>defstep:64</code>, <code>defangle:360</code>, <code>defSpiral:0</code></td>
+</tr>
+<tr>
+<td><code>Simplify</code></td>
+<td><code>simplify:0.5</code>, <code>normalAngle:60</code>; all other numeric controls <code>0</code></td>
+</tr>
+<tr>
+<td><code>BezierLoft</code></td>
+<td><code>sectionCount:12</code>, <code>handleExtensionPolicy:"EXTEND_OUTWARD_TO_ENDPOINT_DISTANCE"</code></td>
+</tr>
+<tr>
+<td><code>SetMaterial</code></td>
+<td>Omitted settings retain existing target metadata; nonpositive <code>infillPercent</code> and <code>density</code> also leave those values unchanged.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="modeling-transforms">Modeling transforms</h4>
+<p>A <code>transform</code> supports exactly these optional <strong>number</strong> fields:</p>
+<ul>
+<li>Translation: <code>x</code>, <code>y</code>, <code>z</code>; aliases <code>translateX</code>, <code>translateY</code>, <code>translateZ</code> take precedence over the corresponding short names.</li>
+<li>Rotation: <code>rotateTilt</code>, <code>rotateAzimuth</code>, <code>rotateElevation</code>.</li>
+<li>Legacy rotation aliases: <code>rotateX</code> maps to azimuth, <code>rotateY</code> to elevation, <code>rotateZ</code> to tilt. The named rotation fields take precedence. These aliases are <strong>not Cartesian Euler angles</strong>.</li>
+</ul>
+<p>All omitted transform components are zero. <code>{}</code> is an identity transform. A supplied partial workplane replaces the plane with that partial pose; it does not merge coordinates with the current plane. An omitted operation <code>workplane</code> uses the current selection-session workplane, or origin if that session is unavailable.</p>
+<p>Workplane tools and Robot Lab use the separate <code>tilt</code>/<code>azimuth</code>/<code>elevation</code> vocabulary. Do not put those unprefixed fields in general modeling transforms.</p>
+<h3 id="general-operation-catalog">General operation catalog</h3>
+<p>All fields in each row are the complete allowed parameter set. <code>names: names</code> denotes the string-or-array type above.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Parameters</th>
+<th>Semantics and special rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Align</code></td>
+<td><code>names: names</code>, <code>bounds: names</code>, <code>workplane: transform</code>, <code>x/y/z: alignment</code></td>
+<td>Align target objects; <code>bounds</code> supplies reference object names, not numeric bounds.</td>
+</tr>
+<tr>
+<td><code>Delete</code></td>
+<td><code>names: names</code></td>
+<td>Delete targets.</td>
+</tr>
+<tr>
+<td><code>Hide</code></td>
+<td><code>names: names</code></td>
+<td>Hide targets.</td>
+</tr>
+<tr>
+<td><code>Show</code></td>
+<td><code>names: names</code></td>
+<td>Show targets.</td>
+</tr>
+<tr>
+<td><code>Lock</code></td>
+<td><code>names: names</code></td>
+<td>Lock targets.</td>
+</tr>
+<tr>
+<td><code>UnLock</code></td>
+<td><code>names: names</code></td>
+<td>Unlock targets; spelling is case-sensitive.</td>
+</tr>
+<tr>
+<td><code>ToHole</code></td>
+<td><code>names: names</code></td>
+<td>Mark targets as holes.</td>
+</tr>
+<tr>
+<td><code>ToSolid</code></td>
+<td><code>names: names</code>, <code>color: string</code></td>
+<td>Mark targets as solid; optional JavaFX web-style color such as <code>#3388cc</code>.</td>
+</tr>
+<tr>
+<td><code>WireMeshView</code></td>
+<td><code>names: names</code>, <code>toMesh: boolean</code></td>
+<td><code>true</code> requests wire mesh; <code>false</code> requests filled rendering.</td>
+</tr>
+<tr>
+<td><code>Group</code></td>
+<td><code>names: names</code>, <code>intersect: boolean</code>, <code>hull: boolean</code></td>
+<td>Group/union, intersection, or hull through the kernel flags.</td>
+</tr>
+<tr>
+<td><code>Xor</code></td>
+<td><code>names: names</code></td>
+<td>Exclusive-or operation.</td>
+</tr>
+<tr>
+<td><code>UnGroup</code></td>
+<td><code>names: names</code></td>
+<td>Ungroup targets.</td>
+</tr>
+<tr>
+<td><code>BreakUp</code></td>
+<td><code>names: names</code></td>
+<td>Break apart targets.</td>
+</tr>
+<tr>
+<td><code>LinearDistribution</code></td>
+<td><code>names: names</code>, <code>workplane: transform</code></td>
+<td>Linear pattern; edit generated parameters for counts and spacing.</td>
+</tr>
+<tr>
+<td><code>RadialDistribution</code></td>
+<td><code>names: names</code>, <code>workplane: transform</code></td>
+<td>Radial pattern; edit generated parameters for count and radius.</td>
+</tr>
+<tr>
+<td><code>Mirror</code></td>
+<td><code>names: names</code>, <code>mirrorPlane: axis</code>, <code>location: axis</code>, <code>workplane: transform</code></td>
+<td><code>location</code> is an axis alias here, <strong>not</strong> a transform. <code>mirrorPlane</code> wins when both are supplied.</td>
+</tr>
+<tr>
+<td><code>MoveCenter</code></td>
+<td><code>names: names</code>, <code>workplane: transform</code>, <code>location: transform</code>, <code>drop: boolean</code>; also all transform fields directly</td>
+<td>Move/rotate targets, or drop to workplane. See placement rules below.</td>
+</tr>
+<tr>
+<td><code>Paste</code></td>
+<td><code>names: names</code>, <code>location: transform</code>; also all transform fields directly</td>
+<td>Duplicate targets. Defaults to a translation of <code>(20,0,0)</code> when neither location nor direct transform fields is supplied.</td>
+</tr>
+<tr>
+<td><code>Resize</code></td>
+<td><code>names: names</code>, <code>workplane: transform</code>, <code>height: transform</code>, <code>leftFront: transform</code>, <code>rightRear: transform</code>, numeric <code>minX/minY/minZ/maxX/maxY/maxZ</code></td>
+<td>Supply all three corner transforms or all six bounds; details below.</td>
+</tr>
+<tr>
+<td><code>ExtrudeSurface</code></td>
+<td><code>names: names</code>, <code>toExtrude: names</code>, <code>toFillet: names</code>, <code>workplane: transform</code>, <code>sweep: boolean</code>, numbers <code>defz</code>, <code>defrad</code>, <code>defstep</code>, <code>defangle</code>, <code>defSpiral</code></td>
+<td>Extrusion or surface sweep; workplane is the slice plane. Targets prefer <code>toExtrude</code>, then alias <code>toFillet</code>; an empty target set falls back to <code>names</code>.</td>
+</tr>
+<tr>
+<td><code>Fillet</code></td>
+<td><code>names: names</code>, <code>toFillet: names</code>, <code>workplane: transform</code></td>
+<td>Fillet/chamfer geometry. Uses <code>toFillet</code>, falling back to <code>names</code> when empty. No <code>radius</code> or <code>size</code> operation field; edit generated parameters.</td>
+</tr>
+<tr>
+<td><code>Simplify</code></td>
+<td><code>names: names</code>; numbers <code>simplify</code>, <code>smoothOut</code>, <code>smoothness</code>, <code>refineToLength</code>, <code>refineToTolerance</code>, <code>normalAngle</code>; integers <code>calculateNormals</code>, <code>smoothByNormals</code>, <code>refine</code></td>
+<td>Passes settings to kernel simplification/refinement setters. No additional numeric ranges are advertised.</td>
+</tr>
+<tr>
+<td><code>SetMaterial</code></td>
+<td><code>names: names</code>, <code>materialType: string</code>, <code>material: string</code>, <code>infillPercent: number</code>, <code>density: number</code></td>
+<td>Sets material metadata through kernel setters; no material enumeration is exposed.</td>
+</tr>
+<tr>
+<td><code>SetUserDefinedName</code></td>
+<td><strong>Required</strong> <code>target: string</code>, <strong>required</strong> <code>newUserDefinedName: string</code></td>
+<td>Both must be nonempty; changes a display name. Uses <code>target</code> instead of <code>names</code>.</td>
+</tr>
+<tr>
+<td><code>BezierLoft</code></td>
+<td><strong>Required</strong> <code>object1: string</code>, <code>object2: string</code>, <code>contact1: transform</code>, <code>contact2: transform</code>; optional <code>sectionCount: integer</code>, <code>handleExtensionPolicy: string</code></td>
+<td>Contacts are world-space poses; local Z supplies each outward normal. Policy enum: <code>DISABLED</code>, <code>EXTEND_OUTWARD_TO_ENDPOINT_DISTANCE</code>.</td>
+</tr>
+<tr>
+<td><code>AddFromFile</code></td>
+<td><strong>Required</strong> <code>path: string</code>; <code>location: transform</code>, <code>preventBoM: boolean</code></td>
+<td>Copy a host-local source into the project and import it. Location defaults to current workplane; BOM prevention defaults to <code>false</code>.</td>
+</tr>
+<tr>
+<td><code>Sweep</code></td>
+<td><strong>Required</strong> <code>path: string</code>; <code>location: transform</code>, <code>preventBoM: boolean</code>; numbers <code>defz</code>, <code>defrad</code>, <code>defstep</code>, <code>defangle</code>, <code>defSpiral</code></td>
+<td>Import an SVG sweep profile. Location defaults to current workplane; BOM prevention defaults to <code>false</code>.</td>
+</tr>
+<tr>
+<td><code>AddFromScript</code></td>
+<td><strong>Required</strong> <code>git: string</code>, <strong>required</strong> <code>file: string</code>; <code>location: transform</code>, <code>preventBoM: boolean</code></td>
+<td>Load and execute a repository script when added to the project; location defaults to current workplane.</td>
+</tr>
+<tr>
+<td><code>ConvertToBlender</code></td>
+<td><code>names: names</code></td>
+<td>Convert to an external editable file; requires the corresponding application.</td>
+</tr>
+<tr>
+<td><code>ConvertToFreeCAD</code></td>
+<td><code>names: names</code></td>
+<td>Convert to an external editable file; requires the corresponding application.</td>
+</tr>
+<tr>
+<td><code>ConvertToOpenSCAD</code></td>
+<td><code>names: names</code></td>
+<td>Convert to an external editable file; requires the corresponding application.</td>
+</tr>
+</tbody>
+</table>
+<p><code>MoveCenter</code> defaults to an identity location when no location/direct transform fields are supplied. <code>location</code> takes precedence over direct fields for both <code>MoveCenter</code> and <code>Paste</code>. <code>drop:true</code> is mutually exclusive with <code>location</code> and every direct transform field; its optional workplane sets the drop plane. A multi-object drop uses a shared kernel translation. For independent placement onto a plane, submit one drop operation per object.</p>
+<p><code>Resize</code> rejects a partial corner set or partial bounds set. Bounds maxima must be at least their corresponding minima. If both complete forms are present, the corner form wins. Bounds map to <code>rightRear=(minX,minY,minZ)</code>, <code>leftFront=(maxX,maxY,minZ)</code>, and <code>height=(0,0,maxZ)</code> in the workplane frame. Neither form is schema-required, but supply a complete form to specify a resize.</p>
+<p>The <code>defz</code>, <code>defrad</code>, <code>defstep</code>, <code>defangle</code>, and <code>defSpiral</code> fields are kernel extrusion/sweep settings. Their spellings and numeric types are part of the API; the discovery schema does not define ranges or publish defaults. Current kernel defaults are listed above. Do not infer extra sweep or fillet setters from UI controls.</p>
+<p><code>AddFromFile</code> and <code>Sweep</code> require an existing local file and an active project. Importing a source already directly in the project uses a separate operation-owned filename; importing that project's own <code>.doodle</code> is rejected. These tools copy/import files rather than replacing the active project. Use <code>open_project</code> to switch projects.</p>
+<h3 id="robot-lab-operation-catalog">Robot Lab operation catalog</h3>
+<p>Robot <code>names</code> is an optional <strong>array of nonempty strings</strong> with at least one item, rather than the general-operation string-or-array type. If omitted, the current selection must be nonempty. Select base/limb parts appropriate to the operation.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Parameters</th>
+<th>Semantics and defaults</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MakeRobot</code></td>
+<td><code>names: string[]</code></td>
+<td>Make selected/named objects a robot base.</td>
+</tr>
+<tr>
+<td><code>AddRobotLimb</code></td>
+<td><code>names: string[]</code>, <strong>required</strong> <code>option: string</code>, <code>location: pose</code></td>
+<td>Exact limb name from <code>get_robot_options</code>; location defaults to origin. Applies the UI limb rotation offset automatically.</td>
+</tr>
+<tr>
+<td><code>AddRobotController</code></td>
+<td><code>names: string[]</code>, <strong>required</strong> <code>option: string</code>, <code>location: pose</code></td>
+<td>Exact controller type from <code>get_robot_options</code>; location defaults to origin, without the limb rotation offset.</td>
+</tr>
+<tr>
+<td><code>ModifyLimb</code></td>
+<td><code>names: string[]</code>, <code>base: pose</code>, <code>tip: pose</code>, <code>elbow: pose</code></td>
+<td>At least one pose is required. <code>tip</code> requires an existing robot limb in the active project and runs inverse kinematics; an unsolved tip fails.</td>
+</tr>
+</tbody>
+</table>
+<p>Robot poses are absolute UI placement poses, with millimeters and degrees. Catalog names are matched exactly; unknown or ambiguous options fail. Catalog access can require a network connection, and applying an addition can load CAD/scripts.</p>
+<h2 id="project-tools">Project tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Arguments</th>
+<th>Decoded result and behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list_projects</code></td>
+<td>None</td>
+<td>Array of <code>{name, path, timeCreated}</code> for local projects; no success wrapper</td>
+</tr>
+<tr>
+<td><code>new_project</code></td>
+<td>None</td>
+<td>Creates and switches to a new project; returns <code>success</code>, <code>name</code>, <code>path</code>, <code>timeCreated</code></td>
+</tr>
+<tr>
+<td><code>open_project</code></td>
+<td>Required <code>path: string</code></td>
+<td>Opens a <code>.doodle</code> or imports a source <code>.zip</code>; returns the same fields as <code>new_project</code></td>
+</tr>
+<tr>
+<td><code>save_project</code></td>
+<td>None</td>
+<td>Saves the active project; returns <code>success</code>, absolute <code>path</code></td>
+</tr>
+<tr>
+<td><code>export_project</code></td>
+<td>Required <code>directory: string</code>; optional <code>formats: string[]</code> default <code>[]</code>; optional booleans <code>source</code>, <code>notes</code>, <code>manifold</code>, each default <code>false</code></td>
+<td>Exports selected categories of output; returns <code>success</code>, absolute <code>directory</code>, and <code>files: string[]</code> of output paths</td>
+</tr>
+</tbody>
+</table>
+<p>New/open clear selection and the existing view, switch the active project, and initialize it before returning. Busy or uninitialized current projects prevent switching. Source ZIP import creates a uniquely suffixed directory in the CaDoodle workspace; the archive must have exactly one top-level <code>.doodle</code> file.</p>
+<p>Export rules:</p>
+<ul>
+<li><code>directory</code> is the new output directory itself, not an existing parent. Its parent must already exist, and the output must be outside the active project directory.</li>
+<li><code>formats</code> accepts exactly <code>stl</code>, <code>obj</code>, <code>svg</code>, <code>3mf</code>, <code>step</code>, <code>blend</code>, <code>freecad</code>; duplicates are removed. Geometry export uses visible parts.</li>
+<li><code>source:true</code> saves the project and packages its directory as a source ZIP, including project assets. <code>notes:true</code> copies BOM note and CSV files.</li>
+<li>Select at least one geometry format, <code>source</code>, or <code>notes</code>.</li>
+<li><code>manifold:true</code> requires <code>stl</code> and enables non-manifold-triangle prevention for the export.</li>
+<li>Install Blender/FreeCAD exporters through the UI before requesting <code>blend</code>/<code>freecad</code>. No installation dialog is provided through MCP.</li>
+<li>Export configures each visible CSG's export formats and filename-derived name; refresh scene names afterward if needed. A failed export can leave a partial output directory.</li>
+</ul>
+<p>Example tool arguments, assuming the host directory <code>/home/user/exports</code> already exists and <code>bracket</code> does not:</p>
+<pre><code class="language-json">{&quot;directory&quot;:&quot;/home/user/exports/bracket&quot;,&quot;formats&quot;:[&quot;stl&quot;,&quot;step&quot;],&quot;source&quot;:true,&quot;notes&quot;:true,&quot;manifold&quot;:true}
+</code></pre>
+<h2 id="timeline-and-workplane-tools">Timeline and workplane tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Arguments</th>
+<th>Decoded result and behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>undo</code></td>
+<td>None</td>
+<td>Undoes one operation; returns <code>success</code>, <code>currentOperationIndex</code>. Fails at the undo boundary.</td>
+</tr>
+<tr>
+<td><code>redo</code></td>
+<td>None</td>
+<td>Reapplies the next operation; returns <code>success</code>, <code>currentOperationIndex</code>. Fails at the redo boundary.</td>
+</tr>
+<tr>
+<td><code>set_timeline_position</code></td>
+<td>Required <code>operationIndex: integer</code></td>
+<td>Shows the timeline through that zero-based operation; returns <code>success</code>, kernel <code>currentOperationIndex</code>. Valid input is <code>0</code> through <code>operationCount-1</code>.</td>
+</tr>
+<tr>
+<td><code>unfreeze_timeline</code></td>
+<td>Required <code>operationIndex: integer</code></td>
+<td>Clears a frozen operation and reloads the project; returns <code>success</code>. Index must exist.</td>
+</tr>
+<tr>
+<td><code>remove_operation</code></td>
+<td>Required <code>operationId: string</code></td>
+<td>Deletes an indexed/named operation; returns <code>success</code>, <code>removedIndex</code>, <code>removedType</code>, <code>message</code>. Cannot remove the timeline's only operation.</td>
+</tr>
+<tr>
+<td><code>regenerate</code></td>
+<td>Optional <code>sourceOperationId: string</code>, default current operation</td>
+<td>Regenerates from that operation, then moves the visible timeline to its end. Returns <code>success</code>, <code>sourceIndex</code>, <code>sourceType</code>, <code>message</code>.</td>
+</tr>
+<tr>
+<td><code>get_workplane</code></td>
+<td>None</td>
+<td>Returns <code>success</code>, numeric <code>x</code>, <code>y</code>, <code>z</code>, <code>azimuth</code>, <code>elevation</code>, <code>tilt</code></td>
+</tr>
+<tr>
+<td><code>set_workplane</code></td>
+<td>Optional numbers <code>x</code>, <code>y</code>, <code>z</code>, <code>azimuth</code>, <code>elevation</code>, <code>tilt</code>, each default <code>0</code></td>
+<td>Replaces the active plane; returns the same fields as <code>get_workplane</code>. <code>{}</code> resets to origin.</td>
+</tr>
+</tbody>
+</table>
+<p>Timeline/workplane controls require an initialized, idle project. Workplane values must be finite; unknown coordinate keys fail. Setting the plane does not append a modeling operation. Workplane rotations use unprefixed named angles, unlike general modeling transforms.</p>
+<p>When <code>regenerate</code> receives an explicit source ID, <code>sourceIndex</code> is the resolved zero-based index. When omitted, the implementation reports the kernel current cursor in that field. Do not use the omitted-source result as a stable operation identifier. Regeneration's end-of-timeline behavior differs from <code>update_script_file</code>, which preserves the prior cursor.</p>
+<h2 id="script-file-tools">Script file tools</h2>
+<p>See <a href="../tutorial/MCPScripting.html">MCP scripting</a> for a complete submit/edit workflow. These tools write and execute source on the CaDoodle host.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Arguments</th>
+<th>Decoded result and behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>submit_script_file</code></td>
+<td>Required <code>filename: string</code>, <code>contents: string</code></td>
+<td>Stores UTF-8 source beside the active <code>.doodle</code>, adds a real <code>AddFromFile</code>, waits for its thread, and returns a file descriptor</td>
+</tr>
+<tr>
+<td><code>list_script_files</code></td>
+<td>None</td>
+<td><code>success:true</code>, <code>files</code>, an array of descriptors for direct <code>AddFromFile</code> timeline operations, including UI imports</td>
+</tr>
+<tr>
+<td><code>read_script_file</code></td>
+<td>Required <code>operationIndex: integer</code></td>
+<td>Returns a descriptor plus complete UTF-8 <code>contents</code></td>
+</tr>
+<tr>
+<td><code>update_script_file</code></td>
+<td>Required <code>operationIndex: integer</code>, <code>contents: string</code></td>
+<td>Replaces the existing source, regenerates from the same operation, and returns a descriptor. Preserves the timeline cursor. Empty replacement contents are allowed.</td>
+</tr>
+</tbody>
+</table>
+<p>A descriptor contains <code>success:true</code>, <code>operationIndex</code>, <code>operationType</code>, <code>operationName</code>, <code>filename</code> relative to the project root, and absolute <code>path</code>. The stored filename includes an operation-specific prefix. Reusing a submitted filename creates a separate source instead of replacing an earlier submission.</p>
+<p>Submission accepts a filename rather than a path. Path separators, drive prefixes, nested <code>.doodle</code> submissions, and extensions unsupported by the installed scripting engine are rejected. There is no MCP tool that lists supported script extensions. Read/update address direct <code>AddFromFile</code> operations only, not <code>AddFromScript</code>, <code>Sweep</code>, subclasses, or arbitrary paths.</p>
+<p>All source access is constrained to regular project-owned files without symlink components. Listing can include binary geometry imports; reading requires valid UTF-8. Updating additionally validates the file extension and rejects malformed existing UTF-8, nested <code>.doodle</code> files, busy projects, or disabled regeneration before writing.</p>
+<p>Example submission arguments:</p>
+<pre><code class="language-json">{&quot;filename&quot;:&quot;part.groovy&quot;,&quot;contents&quot;:&quot;import eu.mihosoft.vrl.v3d.Cube\nreturn new Cube(20).toCSG()\n&quot;}
+</code></pre>
+<p>A successful storage/regeneration result does <strong>not</strong> certify script evaluation. The kernel can catch script errors and produce a pink fallback cube. Inspect geometry, screenshots, and the application log. If execution/regeneration fails after a write, source remains on disk for correction; the API does not promise rollback.</p>
+<h2 id="camera-and-screenshot-tools">Camera and screenshot tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Arguments</th>
+<th>Decoded result and behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_camera_state</code></td>
+<td>None</td>
+<td><code>success:true</code>, <code>camera</code> with <code>x</code>, <code>y</code>, <code>z</code>, <code>panAngle</code>, <code>tiltAngle</code>, <code>zoom</code>; <code>camera.error</code> can appear if the view is unavailable</td>
+</tr>
+<tr>
+<td><code>move_camera</code></td>
+<td>Optional <code>preset: string</code>; optional numbers <code>x</code>, <code>y</code>, <code>z</code>, <code>tilt</code>, <code>azimuth</code>, <code>elevation</code>, <code>zoom</code>; optional <code>timeoutMs: integer</code>, default <code>30000</code></td>
+<td>Moves the view and waits for the focus animation thread. Returns <code>success</code>, optional normalized <code>preset</code>, and <code>camera</code>. At least one preset/position/angle/zoom input is needed.</td>
+</tr>
+<tr>
+<td><code>take_screenshot</code></td>
+<td>Optional <code>width: integer</code>, <code>height: integer</code>, <code>path: string</code></td>
+<td>Captures the live 3D view. Returns PNG image content plus JSON text metadata: <code>success</code>, absolute <code>path</code>, <code>width</code>, <code>height</code>, <code>bytes</code>, <code>mimeType:"image/png"</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Camera presets are <code>home</code>, <code>front</code>, <code>left</code>, <code>back</code>, <code>right</code>, <code>top</code>, <code>bottom</code>, and <code>fit</code>; runtime also accepts <code>ortho</code> as a <code>home</code> alias. Preset names are trimmed and case-normalized. Presets center on the current focus. <code>home</code> uses tilt/azimuth/elevation <code>(0,15,-45)</code> and zoom <code>-700</code>. <code>fit</code> recenters while retaining current orientation and zoom; it does not calculate a new zoom-to-bounds value.</p>
+<p>Explicit values override the preset. Omitted position components preserve the preset position, or the current position when no preset supplies one. If <strong>any</strong> explicit angle is supplied, omitted angles become zero. If no explicit angles or orientation preset is supplied, orientation remains unchanged. Zoom defaults to current zoom unless the preset provides one. An empty <code>move_camera</code> object fails. <code>timeoutMs</code> limits the thread wait, but reaching that limit does not itself produce an error or prove animation completion.</p>
+<p>The implementation also recognizes nested camera <code>position</code> and <code>orientation</code> objects, but they are absent from the advertised tool schema. Integrations SHOULD use the advertised flat fields instead.</p>
+<p>Screenshot dimensions default independently to live engine dimensions. Nonpositive supplied dimensions also use engine dimensions; a resulting dimension below 10 falls back to 1280 for width or 720 for height. Provide an absolute PNG path for a persistent host-local file; parent directories are created. Omitted or empty <code>path</code> uses a temporary file scheduled for deletion at application exit.</p>
+<p>On success, the first screenshot content block is normally <code>{ "type":"image", "mimeType":"image/png", "data":"&lt;base64 PNG&gt;" }</code>, followed by JSON text metadata. The image is included when the saved path is a regular file. Screenshot output covers the live 3D scene, rather than an arbitrary desktop capture.</p>
+<h2 id="integration-limits">Integration limits</h2>
+<ul>
+<li>There is no batch transaction, dry-run mode, rollback guarantee, or idempotency key. After a timeout/interruption with unknown completion, inspect the scene and timeline before retrying a mutation.</li>
+<li>Kernel geometry, exporter, and script failures are not uniformly propagated. Treat success as completion of the wrapper's workflow, then verify the intended result.</li>
+<li>Local file imports, scripts, repository code, robot catalogs, and external conversions have different environmental requirements. A connected MCP endpoint does not imply an available catalog, exporter, or external application.</li>
+<li>Desktop presentation settings, interactive mouse picking, and file dialogs are outside the API. Explicit contact transforms and filesystem paths replace those interactions where supported.</li>
+<li>The installed schemas are authoritative. Use discovery for tool/operation compatibility, explicit target names for modeling, and inspection after mutations rather than assumptions about generated names or indexes.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../tutorial/MCPScripting.html" class="btn btn-neutral float-left" title="Modeling and Scripts with MCP"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../tutorial/AddNewExampleObjects.html" class="btn btn-neutral float-right" title="Adding New Example Objects">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/CaDoodleWebsite/cadoodlecad.github.io" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../tutorial/MCPScripting.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../tutorial/AddNewExampleObjects.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/vendor/babylon.js"></script>
+      <script src="../js/vendor/babylon.stlFileLoader.js"></script>
+      <script src="../js/stl-viewer.mjs" type="module"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

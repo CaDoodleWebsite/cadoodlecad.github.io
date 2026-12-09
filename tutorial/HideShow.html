@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://cadoodlecad.com/tutorial/HideShow.html" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Hide and Show - CaDoodle CAD</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/stl-viewer.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Hide and Show";
+        var mkdocs_page_input_path = "tutorial/HideShow.md";
+        var mkdocs_page_url = "/tutorial/HideShow.html";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> CaDoodle CAD
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../landing.html">About CaDoodle CAD</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorial</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="InterfaceGuide.html">Interface Guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="CSGOperations.html">CSG Operations (Hull, Intersect, XOR)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ExtrudeBend.html">Extrude and Bend</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="FilletChamfer.html">Fillet and Chamfer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="PatternCopy.html">Pattern Copy</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Mirror.html">Mirror</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Cruise.html">Cruise</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="RulerWorkplane.html">Ruler and Workplane</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Hide and Show</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#hide">Hide</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#show">Show</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#show-all">Show All</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#notes">Notes</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="RobotLab.html">Robot Lab</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ConvertToExternalEditors.html">Convert to External Editors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ImportExport.html">Import and Export</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Timeline.html">Timeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="SettingsPage.html">Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="BreakUp.html">Break Into Parts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="SimplifyMesh.html">Simplify Mesh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="BezierLoft.html">Bezier Loft</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="KeyboardShortcuts.html">Keyboard Shortcuts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="TipsAndShortcuts.html">Tips & Shortcuts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="UsingMCPServer.html">Using the MCP Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="MCPScripting.html">Modeling and Scripts with MCP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Developer Information</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../developer/MCPReference.html">MCP API Reference</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="AddNewExampleObjects.html">Adding New Example Objects</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ThemeCustomization.html">Theme Customization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="PluginArchitecture.html">Plugin Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="CSGServer.html">CSG Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="where-are-my-files.html">Where Are My Files</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">CaDoodle CAD</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Tutorial</li>
+      <li class="breadcrumb-item active">Hide and Show</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/CaDoodleWebsite/cadoodlecad.github.io/edit/main/docs/docs/tutorial/HideShow.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="hide-and-show">Hide and Show</h1>
+<p>The hide and show controls take shapes out of view without deleting them,
+which is useful for focusing on part of a model or revealing what you hid
+earlier.</p>
+<h2 id="hide">Hide</h2>
+<p>Select shapes and press <code>Ctrl</code> + <code>H</code>, or click the hide button, to hide them.
+Hidden shapes stay in the project and the timeline; they are simply not drawn.</p>
+<h2 id="show">Show</h2>
+<p>Clicking the hide button again when the selection is already hidden shows the
+shapes back. The button's icon toggles between a dark and a lit bulb to show
+which state the selection is in.</p>
+<h2 id="show-all">Show All</h2>
+<p><strong>Show All</strong> (<code>Ctrl</code> + <code>Shift</code> + <code>H</code>) reveals every hidden shape in the
+project at once. Use it when you have lost track of what is hidden.</p>
+<h2 id="notes">Notes</h2>
+<ul>
+<li>Hide and Show are timeline operations, so <strong>Undo</strong> reverses them.</li>
+<li>Hidden shapes still count in groups and CSG operations; hiding only changes
+  what is displayed.</li>
+<li>The component tree also has a visibility toggle per entry. See the
+  <a href="InterfaceGuide.html">Interface Guide</a> for the Component Tree drawer.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="RulerWorkplane.html" class="btn btn-neutral float-left" title="Ruler and Workplane"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="RobotLab.html" class="btn btn-neutral float-right" title="Robot Lab">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/CaDoodleWebsite/cadoodlecad.github.io" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="RulerWorkplane.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="RobotLab.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/vendor/babylon.js"></script>
+      <script src="../js/vendor/babylon.stlFileLoader.js"></script>
+      <script src="../js/stl-viewer.mjs" type="module"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

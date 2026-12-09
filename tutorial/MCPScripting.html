@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://cadoodlecad.com/tutorial/MCPScripting.html" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Modeling and Scripts with MCP - CaDoodle CAD</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/stl-viewer.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Modeling and Scripts with MCP";
+        var mkdocs_page_input_path = "tutorial/MCPScripting.md";
+        var mkdocs_page_url = "/tutorial/MCPScripting.html";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> CaDoodle CAD
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../landing.html">About CaDoodle CAD</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorial</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="InterfaceGuide.html">Interface Guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="CSGOperations.html">CSG Operations (Hull, Intersect, XOR)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ExtrudeBend.html">Extrude and Bend</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="FilletChamfer.html">Fillet and Chamfer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="PatternCopy.html">Pattern Copy</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Mirror.html">Mirror</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Cruise.html">Cruise</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="RulerWorkplane.html">Ruler and Workplane</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="HideShow.html">Hide and Show</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="RobotLab.html">Robot Lab</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ConvertToExternalEditors.html">Convert to External Editors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ImportExport.html">Import and Export</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Timeline.html">Timeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="SettingsPage.html">Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="BreakUp.html">Break Into Parts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="SimplifyMesh.html">Simplify Mesh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="BezierLoft.html">Bezier Loft</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="KeyboardShortcuts.html">Keyboard Shortcuts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="TipsAndShortcuts.html">Tips & Shortcuts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="UsingMCPServer.html">Using the MCP Server</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Modeling and Scripts with MCP</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#discover-objects-and-operations">Discover objects and operations</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#transforms-and-workplanes">Transforms and workplanes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#generated-parameters">Generated parameters</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#submit-a-project-script">Submit a project script</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#read-and-update-an-existing-script">Read and update an existing script</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#script-failures">Script failures</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#timeline-control">Timeline control</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#save-and-export">Save and export</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#capture-the-result">Capture the result</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#robot-lab">Robot Lab</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Developer Information</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../developer/MCPReference.html">MCP API Reference</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="AddNewExampleObjects.html">Adding New Example Objects</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ThemeCustomization.html">Theme Customization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="PluginArchitecture.html">Plugin Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="CSGServer.html">CSG Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="where-are-my-files.html">Where Are My Files</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">CaDoodle CAD</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Tutorial</li>
+      <li class="breadcrumb-item active">Modeling and Scripts with MCP</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/CaDoodleWebsite/cadoodlecad.github.io/edit/main/docs/docs/tutorial/MCPScripting.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="modeling-and-scripts-with-mcp">Modeling and Scripts with MCP</h1>
+<p>Use this guide after <a href="UsingMCPServer.html">connecting an MCP client</a>. The examples
+change the active CaDoodle project. Create a test project with <code>new_project</code>
+before experimenting, and save any work you want to retain before switching
+projects.</p>
+<p>Examples below show the <code>params</code> object of a JSON-RPC <code>tools/call</code> request.
+An MCP client can call the named tool directly with its <code>arguments</code>. For curl,
+wrap an example in the following envelope and POST it to your <code>/mcp</code> endpoint:</p>
+<pre><code class="language-json">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 4,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;get_current_state&quot;,
+    &quot;arguments&quot;: {}
+  }
+}
+</code></pre>
+<p>Read each response before issuing a dependent request. Most results are JSON
+inside text content blocks. Stop on <code>isError: true</code>, <code>success: false</code>, or an <code>error</code> field in the decoded
+result. Inspect the error before continuing with an assumed object name or index.</p>
+<h2 id="discover-objects-and-operations">Discover objects and operations</h2>
+<ol>
+<li>Call <code>get_current_state</code> to inspect the active project and timeline.</li>
+<li>Call <code>get_csgs</code> for actual object names and geometry details.</li>
+<li>Call <code>get_operation_types</code> for supported operation names and their
+   <code>inputSchema</code> definitions.</li>
+<li>Use <code>add_operation</code> with parameters from the selected schema.</li>
+<li>Read the resulting scene again, then use <code>take_screenshot</code> to inspect it.</li>
+</ol>
+<p>For example, to change an existing object to a colored solid:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;add_operation&quot;,
+  &quot;arguments&quot;: {
+    &quot;operationType&quot;: &quot;ToSolid&quot;,
+    &quot;params&quot;: {
+      &quot;names&quot;: [&quot;object-name&quot;],
+      &quot;color&quot;: &quot;#3388cc&quot;
+    }
+  }
+}
+</code></pre>
+<p>Replace <code>object-name</code> with a name from <code>get_csgs</code>. Display names and internal
+object names can differ; use the returned internal name for operations.</p>
+<p>For palette geometry, call <code>get_shapes_palette</code>, choose a returned name or
+description, and pass it to <code>add_shape_by_name</code>. Discover available palette
+entries instead of assuming that every installation has the same catalog.</p>
+<h3 id="transforms-and-workplanes">Transforms and workplanes</h3>
+<p>Modeling distances are millimeters and angles are degrees. Modeling transform
+objects use <code>x</code>, <code>y</code>, <code>z</code>, <code>rotateTilt</code>, <code>rotateAzimuth</code>, and <code>rotateElevation</code>.
+The legacy aliases <code>rotateX</code>, <code>rotateY</code>, and <code>rotateZ</code> correspond to azimuth,
+elevation, and tilt, respectively; they are not Cartesian Euler rotations.</p>
+<p>Workplane and Robot Lab poses use <code>x</code>, <code>y</code>, <code>z</code>, <code>tilt</code>, <code>azimuth</code>, and
+<code>elevation</code> instead. <code>set_workplane</code> replaces the entire pose: omitted
+coordinates are zero. An empty argument object resets it to the origin.</p>
+<p>For a drop to the workplane, use <code>MoveCenter</code> with <code>drop: true</code> and the names
+of the objects to move. Submit one operation per object when each object
+should independently touch the plane. A multi-object move uses a shared
+translation. Consult the operation schema for an explicit <code>workplane</code> pose.</p>
+<p>Bézier loft uses two object names and two explicit world-space contact
+transforms in place of the UI's two surface clicks. Local Z defines each
+contact's outward normal. Use the field names in the <code>BezierLoft</code> schema
+returned by <code>get_operation_types</code>.</p>
+<h3 id="generated-parameters">Generated parameters</h3>
+<p>Some controls appear only after an operation generates its shapes. Call
+<code>get_parameters</code> on the resulting object's <code>csgName</code>, then call <code>set_parameter</code>
+with the returned parameter key and desired value. A unique parameter-name
+suffix is also accepted; ambiguous suffixes are rejected.</p>
+<p>Numeric parameter reads currently expose the stored raw value, while numeric
+writes use the parameter's millimeter setter. Do not assume every numeric
+value returned by <code>get_parameters</code> is already in millimeters.</p>
+<p>This is how to edit fillet size and face choices, linear pattern counts and
+spacing, and radial pattern counts and radius. Avoid adding guessed fields to
+<code>add_operation</code>; unsupported operation parameters are rejected.</p>
+<h2 id="submit-a-project-script">Submit a project script</h2>
+<p>Script tools execute trusted code on the computer running CaDoodle with the
+application's permissions. Only submit code you have reviewed and trust.</p>
+<p>Create geometry from a Groovy script:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;submit_script_file&quot;,
+  &quot;arguments&quot;: {
+    &quot;filename&quot;: &quot;part.groovy&quot;,
+    &quot;contents&quot;: &quot;import eu.mihosoft.vrl.v3d.Cube\nreturn new Cube(20).toCSG()\n&quot;
+  }
+}
+</code></pre>
+<p>The tool writes UTF-8 source alongside the active <code>.doodle</code> file and adds an
+<code>AddFromFile</code> operation to the timeline. The response includes <code>operationIndex</code>,
+<code>operationName</code>, <code>operationType</code>, <code>filename</code>, and the host-local <code>path</code>.
+Keep the returned index for subsequent reads and edits.</p>
+<p>The stored filename has an operation-specific prefix. Submitting
+<code>part.groovy</code> again creates a separate source file and operation instead of
+replacing the earlier submission. To change an existing script, use
+<code>update_script_file</code>.</p>
+<p>A submission filename must be a filename with an extension supported by the
+running application's scripting engines. Paths, directory separators, and
+nested <code>.doodle</code> files are rejected. The project must be initialized and idle.</p>
+<h2 id="read-and-update-an-existing-script">Read and update an existing script</h2>
+<p>Call <code>list_script_files</code> to find project-owned sources and their current
+operation indexes. This also discovers direct <code>AddFromFile</code> imports made
+through the UI.</p>
+<p>Read a source using its index. In this example, replace <code>3</code> with the index
+returned for your file:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;read_script_file&quot;,
+  &quot;arguments&quot;: {&quot;operationIndex&quot;: 3}
+}
+</code></pre>
+<p>The response includes the complete <code>contents</code>. Update it by sending a full
+replacement, rather than a patch:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;update_script_file&quot;,
+  &quot;arguments&quot;: {
+    &quot;operationIndex&quot;: 3,
+    &quot;contents&quot;: &quot;import eu.mihosoft.vrl.v3d.Cube\nreturn new Cube(30).toCSG()\n&quot;
+  }
+}
+</code></pre>
+<p>Updating writes to the same source file and regenerates from its existing
+operation, including downstream geometry. It preserves the timeline cursor.
+Regeneration must be enabled. Refresh the script list after timeline insertions
+or removals because indexes can change.</p>
+<p>The file tools access regular files owned by the active project. They reject
+symlink targets and paths outside the project. Listing can include imported
+binary geometry, but reading requires valid UTF-8 and updating also requires
+a supported script filename. Nested project files are not editable scripts.</p>
+<h3 id="script-failures">Script failures</h3>
+<p>The geometry kernel can catch a script error and return a pink fallback cube.
+Successful file storage and completed regeneration do not prove that the code
+executed successfully. Inspect <code>get_csgs</code>, a screenshot, and the application
+log before accepting the result.</p>
+<p>If regeneration fails after a write, the edited source remains on disk. Read
+it back, correct it, and update the same operation. Do not resubmit repeatedly
+unless you intend to create additional operations.</p>
+<h2 id="timeline-control">Timeline control</h2>
+<p>Use <code>undo</code> and <code>redo</code> to move through history, or <code>set_timeline_position</code> with
+an <code>operationIndex</code> to display the scene through a specific operation. Operation
+indexes are zero-based. The returned <code>currentOperationIndex</code> is the kernel's
+cursor, the count of applied operations, rather than the index of the last
+operation.</p>
+<p><code>remove_operation</code> permanently removes an operation from the current timeline;
+<code>regenerate</code> recomputes geometry and moves the cursor to the end, unlike a script
+update, which preserves the cursor. <code>unfreeze_timeline</code> clears a frozen operation
+and reloads the project. See the <a href="../developer/MCPReference.html">reference</a> for
+their different identifier fields. Read fresh timeline state before using an
+index obtained prior to another edit.</p>
+<h2 id="save-and-export">Save and export</h2>
+<p>Call <code>save_project</code> to save the active <code>.doodle</code> project and obtain its path.
+Use <code>list_projects</code> to discover local projects and <code>open_project</code> with a
+host-local <code>.doodle</code> path or project source ZIP to switch projects.
+<code>new_project</code> and <code>open_project</code> clear the selection.</p>
+<p>To export visible geometry and project source:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;export_project&quot;,
+  &quot;arguments&quot;: {
+    &quot;directory&quot;: &quot;/path/to/new-export-directory&quot;,
+    &quot;formats&quot;: [&quot;stl&quot;, &quot;step&quot;],
+    &quot;source&quot;: true,
+    &quot;notes&quot;: true,
+    &quot;manifold&quot;: true
+  }
+}
+</code></pre>
+<p>Choose an output directory that does not already exist, has an existing parent,
+and is outside the project directory. All paths belong to the CaDoodle host.
+Available geometry formats are <code>stl</code>, <code>obj</code>, <code>svg</code>, <code>3mf</code>, <code>step</code>, <code>blend</code>, and
+<code>freecad</code>. Source export produces a ZIP; notes export includes BOM information.</p>
+<p>Set export options explicitly for reproducible workflows. Install and configure
+Blender or FreeCAD exporters in the UI before requesting their formats.
+External editable conversion operations also require their applications.
+At least one geometry format, source export, or notes export must be requested;
+<code>manifold: true</code> requires <code>stl</code> in <code>formats</code>.
+Kernel export and geometry failures are not uniformly propagated as tool
+errors, so inspect the returned output files before distributing them.</p>
+<h2 id="capture-the-result">Capture the result</h2>
+<p>Center the model in the camera:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;move_camera&quot;,
+  &quot;arguments&quot;: {&quot;preset&quot;: &quot;fit&quot;}
+}
+</code></pre>
+<p>Then capture a PNG:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;take_screenshot&quot;,
+  &quot;arguments&quot;: {&quot;width&quot;: 1280, &quot;height&quot;: 720}
+}
+</code></pre>
+<p>The result includes an image content block and text metadata containing the
+saved path. To choose a location, supply <code>path</code> with an absolute PNG path on
+the CaDoodle host. Capture shows the live 3D view, rather than the entire
+application window.</p>
+<p>For repeatable issue reports, record <code>get_camera_state</code>, the current geometry
+and timeline state, and the source script alongside the screenshot. Camera
+presets include <code>home</code>, <code>front</code>, <code>left</code>, <code>back</code>, <code>right</code>, <code>top</code>, <code>bottom</code>, and
+<code>fit</code>. The <code>fit</code> preset recenters the camera but retains its current zoom and
+orientation; set <code>zoom</code> explicitly if the model is clipped or too small.
+<code>move_camera</code> normally waits for the focus animation, up to <code>timeoutMs</code>
+(default 30000). Reaching that wait limit can still return success before the
+animation finishes.</p>
+<h2 id="robot-lab">Robot Lab</h2>
+<p>Call <code>get_robot_options</code> before constructing Robot Lab operations. Its catalog
+may require network access. Use the returned limb names and controller types
+with the <code>MakeRobot</code>, <code>AddRobotLimb</code>, <code>AddRobotController</code>, and <code>ModifyLimb</code>
+operation schemas from <code>get_operation_types</code>. Robot poses use the same
+<code>tilt</code>, <code>azimuth</code>, and <code>elevation</code> naming as workplane poses.</p>
+<p>For every tool's parameters, output fields, and limitations, continue to the
+<a href="../developer/MCPReference.html">MCP API reference</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="UsingMCPServer.html" class="btn btn-neutral float-left" title="Using the MCP Server"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../developer/MCPReference.html" class="btn btn-neutral float-right" title="MCP API Reference">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/CaDoodleWebsite/cadoodlecad.github.io" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="UsingMCPServer.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../developer/MCPReference.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/vendor/babylon.js"></script>
+      <script src="../js/vendor/babylon.stlFileLoader.js"></script>
+      <script src="../js/stl-viewer.mjs" type="module"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

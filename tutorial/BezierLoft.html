@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://cadoodlecad.com/tutorial/BezierLoft.html" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Bezier Loft - CaDoodle CAD</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/stl-viewer.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Bezier Loft";
+        var mkdocs_page_input_path = "tutorial/BezierLoft.md";
+        var mkdocs_page_url = "/tutorial/BezierLoft.html";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> CaDoodle CAD
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../landing.html">About CaDoodle CAD</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorial</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="InterfaceGuide.html">Interface Guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="CSGOperations.html">CSG Operations (Hull, Intersect, XOR)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ExtrudeBend.html">Extrude and Bend</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="FilletChamfer.html">Fillet and Chamfer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="PatternCopy.html">Pattern Copy</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Mirror.html">Mirror</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Cruise.html">Cruise</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="RulerWorkplane.html">Ruler and Workplane</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="HideShow.html">Hide and Show</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="RobotLab.html">Robot Lab</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ConvertToExternalEditors.html">Convert to External Editors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ImportExport.html">Import and Export</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Timeline.html">Timeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="SettingsPage.html">Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="BreakUp.html">Break Into Parts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="SimplifyMesh.html">Simplify Mesh</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Bezier Loft</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#create-a-loft">Create a loft</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#choose-contact-surfaces">Choose contact surfaces</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#multiple-outlines-and-holes">Multiple outlines and holes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#detail-and-adjustments">Detail and adjustments</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#keep-curve-data-with-the-project">Keep curve data with the project</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="KeyboardShortcuts.html">Keyboard Shortcuts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="TipsAndShortcuts.html">Tips & Shortcuts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="UsingMCPServer.html">Using the MCP Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="MCPScripting.html">Modeling and Scripts with MCP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Developer Information</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../developer/MCPReference.html">MCP API Reference</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="AddNewExampleObjects.html">Adding New Example Objects</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ThemeCustomization.html">Theme Customization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="PluginArchitecture.html">Plugin Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="CSGServer.html">CSG Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="where-are-my-files.html">Where Are My Files</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">CaDoodle CAD</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Tutorial</li>
+      <li class="breadcrumb-item active">Bezier Loft</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/CaDoodleWebsite/cadoodlecad.github.io/edit/main/docs/docs/tutorial/BezierLoft.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="bezier-loft">Bezier Loft</h1>
+<p>Bezier Loft adds a curved transition between two shape cross-sections. Use it to
+connect profiles of different sizes or to bridge shapes that face different
+directions. The original shapes stay in the project.</p>
+<h2 id="create-a-loft">Create a loft</h2>
+<ol>
+<li>Open your project in <strong>Advanced mode</strong>. You can leave all shapes unselected.</li>
+<li>Click <strong>Bezier Loft</strong> in the toolbar, after <strong>Circular Pattern</strong> and just before
+   the separator to the left of <strong>Hull</strong>.</li>
+<li>Move the teal indicator onto a shape surface and click. This captures the first
+   cross-section plane from the surface position and direction.</li>
+<li>The indicator changes to orange. Move it onto the second shape surface and
+   click to capture the second plane and add the loft operation to the active
+   project.</li>
+<li>Inspect the connection from several angles, especially around holes and tight
+   bends.</li>
+</ol>
+<p><img alt="Bezier Loft toolbar icon" src="../img/bezier-loft.png" /></p>
+<p>Click a shape surface for each contact. Empty space and the workplane grid do not
+count as shapes. Press <strong>Escape</strong> before completing the second pick to cancel.</p>
+<h2 id="choose-contact-surfaces">Choose contact surfaces</h2>
+<p>Each pick defines a plane through the shape, rather than a single attachment
+point. CaDoodle takes the shape's cross-section at that plane. The curve connects
+the centers of the bounding boxes around the complete sets of cross-section
+outlines, including disconnected parts. Clicking near the edge of a face therefore
+does not place the curve endpoint at that edge.</p>
+<p>The curve starts and ends at those centers. Its initial direction at each end
+follows the contact surface's perpendicular direction, also called its normal.
+The surface directions constrain how the connection leaves the first profile and
+approaches the second.</p>
+<p>For a first try, use two spaced-apart shapes with flat faces aimed toward one
+another. For a bend, rotate one shape before picking its contact surface. Leave
+enough space for the transition: sharply angled faces close together can produce
+a tight bend or overlapping geometry. The two cross-section centers must be in
+different positions.</p>
+<h2 id="multiple-outlines-and-holes">Multiple outlines and holes</h2>
+<p>A cross-section can contain several solid outlines and holes. CaDoodle matches
+solid outlines to solids and holes to holes using their nearest positions in the
+workspace. Several outlines can connect to the same outline at the other end;
+matching is not limited to one-to-one pairs.</p>
+<p>If a hole has no counterpart on the opposite cross-section, its outline keeps
+its size and shape. Its position on the opposite profile is placed proportionally
+relative to that profile's center and extent, instead of collapsing to a point.
+Check the result when joining profiles with different hole layouts, especially
+near outer walls.</p>
+<h2 id="detail-and-adjustments">Detail and adjustments</h2>
+<p>A new loft requests <strong>12 sections</strong> along its curve, including both endpoint
+profiles. These sections approximate the curved transition with a mesh, so tight
+bends may show facets.</p>
+<p>To change the resolution, select <strong>any one generated loft part</strong>, either a solid
+or a hole, then edit <strong>Slices</strong> in the shape configuration. All parts of that
+loft share this value. Changing it regenerates the entire loft, including its
+solids and holes.</p>
+<p>Choose a preset from <strong>2 through 64</strong>, <strong>96</strong>, <strong>128</strong>, or <strong>256</strong>, or type any
+whole number of <strong>2 or greater</strong>. The largest preset is not a limit. The value
+includes both endpoint profiles. Requesting more slices adds more sections to
+compute and can make the transition smoother. Intersection checks can remove
+incompatible sections, so the requested count does not guarantee that every
+section will be retained.</p>
+<p>Draggable curve handles are not available in the interface. To try a different
+connection, undo the loft, reposition or rotate the source shapes as needed,
+then pick the contact surfaces again.</p>
+<p>Inspect small holes and thin walls before exporting. A connection that looks
+smooth from one angle can still overlap itself or narrow around a sharp bend.</p>
+<h2 id="keep-curve-data-with-the-project">Keep curve data with the project</h2>
+<p>The Slices setting is saved with the project and its <strong><code>.bez</code> companion file</strong>.
+The companion file also stores the loft's curve data beside the project.
+Keep that file with the <code>.doodle</code> project when moving or backing up your work so
+the saved curve remains available when the project is reopened.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="SimplifyMesh.html" class="btn btn-neutral float-left" title="Simplify Mesh"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="KeyboardShortcuts.html" class="btn btn-neutral float-right" title="Keyboard Shortcuts">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/CaDoodleWebsite/cadoodlecad.github.io" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="SimplifyMesh.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="KeyboardShortcuts.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/vendor/babylon.js"></script>
+      <script src="../js/vendor/babylon.stlFileLoader.js"></script>
+      <script src="../js/stl-viewer.mjs" type="module"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

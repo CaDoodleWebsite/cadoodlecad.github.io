@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://cadoodlecad.com/tutorial/InterfaceGuide.html" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Interface Guide - CaDoodle CAD</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/stl-viewer.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Interface Guide";
+        var mkdocs_page_input_path = "tutorial/InterfaceGuide.md";
+        var mkdocs_page_url = "/tutorial/InterfaceGuide.html";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> CaDoodle CAD
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../landing.html">About CaDoodle CAD</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorial</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Interface Guide</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#dashboard">Dashboard</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#main-workspace">Main workspace</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#top-bar">Top bar</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#view-controls">View controls</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#helpers">Helpers</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#editing-advanced-mode">Editing (Advanced mode)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#object-operations">Object operations</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#drawers-and-side-panels">Drawers and side panels</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#robot-lab">Robot Lab</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#settings">Settings</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#basic-tab">Basic tab</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#server-tab">Server tab</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#export-window">Export window</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pop-up-dialogs">Pop-up dialogs</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#change-options-dialog">Change Options dialog</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#stl-repair-dialog">STL repair dialog</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#custom-color-dialog">Custom color dialog</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#keyboard-shortcuts">Keyboard shortcuts</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="CSGOperations.html">CSG Operations (Hull, Intersect, XOR)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ExtrudeBend.html">Extrude and Bend</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="FilletChamfer.html">Fillet and Chamfer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="PatternCopy.html">Pattern Copy</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Mirror.html">Mirror</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Cruise.html">Cruise</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="RulerWorkplane.html">Ruler and Workplane</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="HideShow.html">Hide and Show</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="RobotLab.html">Robot Lab</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ConvertToExternalEditors.html">Convert to External Editors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ImportExport.html">Import and Export</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Timeline.html">Timeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="SettingsPage.html">Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="BreakUp.html">Break Into Parts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="SimplifyMesh.html">Simplify Mesh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="BezierLoft.html">Bezier Loft</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="KeyboardShortcuts.html">Keyboard Shortcuts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="TipsAndShortcuts.html">Tips & Shortcuts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="UsingMCPServer.html">Using the MCP Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="MCPScripting.html">Modeling and Scripts with MCP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Developer Information</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../developer/MCPReference.html">MCP API Reference</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="AddNewExampleObjects.html">Adding New Example Objects</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ThemeCustomization.html">Theme Customization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="PluginArchitecture.html">Plugin Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="CSGServer.html">CSG Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="where-are-my-files.html">Where Are My Files</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">CaDoodle CAD</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Tutorial</li>
+      <li class="breadcrumb-item active">Interface Guide</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/CaDoodleWebsite/cadoodlecad.github.io/edit/main/docs/docs/tutorial/InterfaceGuide.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="interface-guide">Interface Guide</h1>
+<p>This page maps every button in the CaDoodle interface to what it does. It
+covers the dashboard, the main workspace toolbar, the settings window, the
+export window, and the pop-up dialogs.</p>
+<h2 id="dashboard">Dashboard</h2>
+<p>The dashboard is the first screen CaDoodle shows. It lists your existing
+<code>.doodle</code> projects and offers two buttons:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../img/buttons/newFile.png" alt="New Doodle icon" class="ui-button-icon"> <strong>New Doodle</strong></td>
+<td>Creates a new empty project and opens it in the workspace.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/copy.png" alt="Copy Doodle icon" class="ui-button-icon"> <strong>Copy Doodle...</strong></td>
+<td>Duplicates an existing project, including its history, so you can branch off a variation without touching the original.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="main-workspace">Main workspace</h2>
+<h3 id="top-bar">Top bar</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../img/buttons/CADoodleHome.png" alt="Home icon" class="ui-button-icon"> <strong>Home</strong></td>
+<td>Returns to the dashboard so you can open another project.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/newFile.png" alt="New Doodle icon" class="ui-button-icon"> <strong>New Doodle</strong></td>
+<td>Starts a new empty project without leaving the app.</td>
+</tr>
+<tr>
+<td><strong>Import</strong></td>
+<td>Opens a file chooser for models and scripts. CaDoodle accepts STL, SVG, GROOVY, OBJ, 3MF, STEP, BLEND, FCStd, SCAD, ZIP, and other <code>.doodle</code> files. Imported files become shapes on the workspace. See <a href="ImportExport.html">Import and Export</a>.</td>
+</tr>
+<tr>
+<td><strong>Export...</strong></td>
+<td>Opens the export window. See <a href="ImportExport.html">Import and Export</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/newRobot.png" alt="Make Robot icon" class="ui-button-icon"> <strong>Make Robot</strong></td>
+<td>Opens Robot Lab. See <a href="RobotLab.html">Robot Lab</a>.</td>
+</tr>
+<tr>
+<td><strong>Settings</strong></td>
+<td>Opens the settings window. See <a href="SettingsPage.html">Settings</a>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="view-controls">View controls</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../img/buttons/home.png" alt="Home View icon" class="ui-button-icon"> <strong>Home View</strong></td>
+<td>Resets the camera to the default view of the workspace. Shortcut: <code>P</code>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/fit.png" alt="Fit View icon" class="ui-button-icon"> <strong>Fit View</strong></td>
+<td>Reframes the camera on the current selection. Shortcut: <code>F</code>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/zoomIn.png" alt="Zoom In icon" class="ui-button-icon"> <strong>Zoom In</strong> / <img src="../img/buttons/zoomOut.png" alt="Zoom Out icon" class="ui-button-icon"> <strong>Zoom Out</strong></td>
+<td>Move the camera closer or farther. Shortcut: <code>+</code> and <code>-</code>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/perspective.png" alt="Camera toggle icon" class="ui-button-icon"> <strong>Camera toggle</strong></td>
+<td>Switches between perspective and orthographic projection. The icon shows the mode you would switch to. Use orthographic when you need to trust on-screen measurements.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="helpers">Helpers</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../img/buttons/ruler.png" alt="Ruler icon" class="ui-button-icon"> <strong>Ruler Tool</strong></td>
+<td>Places a ruler on the workspace for measuring. Shortcut: <code>R</code>. See <a href="RulerWorkplane.html">Ruler and Workplane</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/Sketcher.png" alt="Workplane icon" class="ui-button-icon"> <strong>Workplane Tool</strong></td>
+<td>Places a workplane anywhere in the scene. Shortcut: <code>W</code>. See <a href="RulerWorkplane.html">Ruler and Workplane</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/workplaneToObject.png" alt="Object Workplane icon" class="ui-button-icon"> <strong>Object Workplane</strong></td>
+<td>Moves the workplane onto the selected shape's surface. Shortcut: <code>E</code>. See <a href="RulerWorkplane.html">Ruler and Workplane</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/drop.png" alt="Drop To Workplane icon" class="ui-button-icon"> <strong>Drop To Workplane</strong></td>
+<td>Drops the selected shapes down onto the workplane. Shortcut: <code>D</code>. See <a href="RulerWorkplane.html">Ruler and Workplane</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/search.png" alt="Search icon" class="ui-button-icon"> <strong>Search</strong></td>
+<td>Turns the shapes palette into a text field so you can filter shapes by name instead of browsing the grid.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="editing-advanced-mode">Editing (Advanced mode)</h3>
+<p>These buttons appear in the toolbar when advanced features are enabled in
+Settings. Several are only enabled when a shape (or several shapes) is
+selected.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../img/buttons/breakUp.png" alt="Break into parts icon" class="ui-button-icon"> <strong>Break into parts</strong></td>
+<td>Separates disconnected pieces of a mesh or group into individually selectable objects. See <a href="BreakUp.html">Break Into Parts</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/simplify.png" alt="Simplify mesh icon" class="ui-button-icon"> <strong>Simplify mesh</strong></td>
+<td>Reduces mesh detail on selected objects. See <a href="SimplifyMesh.html">Simplify Mesh</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/Script-Tab-Blender.png" alt="Blender icon" class="ui-button-icon"> <strong>Convert Object to Blender</strong></td>
+<td>Hands the selected object to Blender for further editing. Requires the Blender plugin. See <a href="ConvertToExternalEditors.html">Convert to External Editors</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/Script-Tab-FreeCAD.png" alt="FreeCAD icon" class="ui-button-icon"> <strong>Convert Object to FreeCAD</strong></td>
+<td>Hands the selected object to FreeCAD for further editing. Requires the FreeCAD plugin. See <a href="ConvertToExternalEditors.html">Convert to External Editors</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/Script-Tab-OpenSCAD.png" alt="OpenSCAD icon" class="ui-button-icon"> <strong>Convert Object to OpenSCAD</strong></td>
+<td>Hands the selected object to OpenSCAD for further editing. Requires the OpenSCAD plugin. See <a href="ConvertToExternalEditors.html">Convert to External Editors</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/hull.png" alt="Hull icon" class="ui-button-icon"> <strong>Hull</strong></td>
+<td>Builds the convex hull of the selected shapes. See <a href="CSGOperations.html">CSG Operations</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/intersect.png" alt="Intersect icon" class="ui-button-icon"> <strong>Intersect</strong></td>
+<td>Groups the selected shapes with an AND operation, keeping only shared volume. See <a href="CSGOperations.html">CSG Operations</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/xor.png" alt="XOR icon" class="ui-button-icon"> <strong>Symmetric Difference (XOR)</strong></td>
+<td>Groups the selected shapes with an XOR operation. See <a href="CSGOperations.html">CSG Operations</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/bend.png" alt="Bend icon" class="ui-button-icon"> <strong>Bend (Sweep) Selected Surface</strong></td>
+<td>Bends a selected face along a curve. See <a href="ExtrudeBend.html">Extrude and Bend</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/extrude.png" alt="Extrude icon" class="ui-button-icon"> <strong>Extrude Selected Surface</strong></td>
+<td>Extrudes a selected face into a solid. See <a href="ExtrudeBend.html">Extrude and Bend</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/fillet.png" alt="Fillet icon" class="ui-button-icon"> <strong>Fillet or Chamfer</strong></td>
+<td>Rounds or bevels the edges of a shape. See <a href="FilletChamfer.html">Fillet and Chamfer</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/distribute.png" alt="Pattern Copy icon" class="ui-button-icon"> <strong>Pattern Copy (Linear / Hexagonal)</strong></td>
+<td>Copies the selected shapes in a line, or arranges them in a hexagonal layout. See <a href="PatternCopy.html">Pattern Copy</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/boltHolePattern.png" alt="Circular Pattern icon" class="ui-button-icon"> <strong>Circular Pattern</strong></td>
+<td>Copies the selected shapes around a center point. Set the count in the shape's settings. See <a href="PatternCopy.html">Pattern Copy</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/bezier-loft.png" alt="Bezier Loft icon" class="ui-button-icon"> <strong>Bezier Loft</strong></td>
+<td>Builds a curved transition between two shape surfaces. See <a href="BezierLoft.html">Bezier Loft</a>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="object-operations">Object operations</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../img/buttons/group.png" alt="Group icon" class="ui-button-icon"> <strong>Group</strong></td>
+<td>Combines selected shapes into a single object (sum/OR). Shortcut: <code>Ctrl</code> + <code>G</code>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/ungroup.png" alt="Ungroup icon" class="ui-button-icon"> <strong>Ungroup</strong></td>
+<td>Splits a group back into its constituent objects. Shortcut: <code>Ctrl</code> + <code>Shift</code> + <code>G</code>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/holes.png" alt="Hole icon" class="ui-button-icon"> <strong>Hole</strong></td>
+<td>Marks the selected shape as a hole so it subtracts from solids it is grouped with. Shortcut: <code>H</code>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/align.png" alt="Align icon" class="ui-button-icon"> <strong>Align</strong></td>
+<td>Snaps shapes into aligned positions along axes. Shortcut: <code>L</code>. See <a href="TipsAndShortcuts.html">Tips &amp; Shortcuts</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/mirror.png" alt="Mirror icon" class="ui-button-icon"> <strong>Mirror</strong></td>
+<td>Mirrors the selection. Shortcut: <code>M</code>. See <a href="Mirror.html">Mirror</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/magnet.png" alt="Cruise icon" class="ui-button-icon"> <strong>Cruise</strong></td>
+<td>Seats the selection on the workplane so you can start modeling on top of it. Shortcut: <code>C</code>. See <a href="Cruise.html">Cruise</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/lock.png" alt="Lock icon" class="ui-button-icon"> <strong>Lock Changes</strong></td>
+<td>Locks the selected shapes so they cannot be moved or edited. The icon toggles between locked and unlocked. Shortcut: <code>Ctrl</code> + <code>L</code>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/darkBulb.png" alt="Hide icon" class="ui-button-icon"> <strong>Hide</strong></td>
+<td>Hides the selected shapes. Shortcut: <code>Ctrl</code> + <code>H</code>. See <a href="HideShow.html">Hide and Show</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/darkBulb.png" alt="Show Hidden Shapes icon" class="ui-button-icon"> <strong>Show Hidden Shapes</strong></td>
+<td>Brings hidden shapes back, or reveals everything with <strong>Show All</strong>. Shortcut: <code>Ctrl</code> + <code>Shift</code> + <code>H</code>. See <a href="HideShow.html">Hide and Show</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/copy.png" alt="Copy icon" class="ui-button-icon"> <strong>Copy</strong> / <img src="../img/buttons/paste.png" alt="Paste icon" class="ui-button-icon"> <strong>Paste</strong></td>
+<td>Duplicate the selection and paste a copy. Shortcuts: <code>Ctrl</code> + <code>C</code>, <code>Ctrl</code> + <code>V</code>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/trash.png" alt="Delete icon" class="ui-button-icon"> <strong>Delete</strong></td>
+<td>Removes the selection. Shortcut: <code>Backspace</code> or <code>Delete</code>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/back.png" alt="Undo icon" class="ui-button-icon"> <strong>Undo</strong> / <img src="../img/buttons/forward.png" alt="Redo icon" class="ui-button-icon"> <strong>Redo</strong></td>
+<td>Step backward and forward through the timeline. Shortcuts: <code>Ctrl</code> + <code>Z</code>, <code>Ctrl</code> + <code>Y</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="drawers-and-side-panels">Drawers and side panels</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../img/buttons/drawerOpen.png" alt="Drawer icon" class="ui-button-icon"> <strong>Shapes palette drawer</strong></td>
+<td>Opens and closes the shapes palette drawer. The icon flips when the drawer opens or closes.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/drawerOpen.png" alt="Timeline icon" class="ui-button-icon"> <strong>Timeline</strong></td>
+<td>Opens the timeline panel listing every step of the project. Click a step to inspect the model at that point; move the cursor to branch from it. See <a href="Timeline.html">Timeline</a>.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/tree.png" alt="Component Tree icon" class="ui-button-icon"> <strong>Component Tree</strong></td>
+<td>Opens the component tree, a hierarchical list of the objects in the project. Each entry has its own visibility toggle.</td>
+</tr>
+<tr>
+<td><img src="../img/buttons/robot-3.png" alt="Robot Lab icon" class="ui-button-icon"> <strong>Robot Lab</strong></td>
+<td>Opens the Robot Lab panel, described below.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="robot-lab">Robot Lab</h2>
+<p>Robot Lab assembles a wheeled robot from the shapes on your workspace. See <a href="RobotLab.html">Robot Lab</a>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../img/buttons/newRobot.png" alt="Make Robot icon" class="ui-button-icon"> <strong>Make Robot</strong></td>
+<td>Builds the robot from the shapes you placed on the workspace.</td>
+</tr>
+</tbody>
+</table>
+<p>Pick a body and a head style from the option buttons in the panel, then
+click <strong>Make Robot</strong>. The limb options appear as buttons; each shows the
+wheels or legs it will attach.</p>
+<h2 id="settings">Settings</h2>
+<p>The settings window is organized into tabs:</p>
+<h3 id="basic-tab">Basic tab</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reset UI Defaults</strong></td>
+<td>Restores the default interface layout.</td>
+</tr>
+<tr>
+<td><strong>Browse...</strong></td>
+<td>Chooses where your project files live.</td>
+</tr>
+<tr>
+<td><strong>Language</strong></td>
+<td>Opens the language picker. CaDoodle ships with 61 languages.</td>
+</tr>
+<tr>
+<td>Checkboxes and dropdowns</td>
+<td>Toggles such as advanced features, advanced mode, updates on launch, style and colors, and default number of sides.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="server-tab">Server tab</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Start Server</strong></td>
+<td>Starts the MCP server so other tools can drive CaDoodle.</td>
+</tr>
+<tr>
+<td><strong>Connect</strong></td>
+<td>Connects CaDoodle to an existing server.</td>
+</tr>
+<tr>
+<td><strong>Test</strong></td>
+<td>Runs a connection test against the configured address and port.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="UsingMCPServer.html">Using the MCP Server</a> for setup details.</p>
+<h2 id="export-window">Export window</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../img/buttons/export-button.png" alt="Export icon" class="ui-button-icon"> <strong>Export...</strong></td>
+<td>Writes the model to the formats you choose, including STL and project source. Blender and FreeCAD formats require their plugins. See <a href="ImportExport.html">Import and Export</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pop-up-dialogs">Pop-up dialogs</h2>
+<h3 id="change-options-dialog">Change Options dialog</h3>
+<p>When an edit would conflict with later steps in the timeline, CaDoodle asks
+how to proceed:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Continue</strong></td>
+<td>Applies the change and erases the conflicting later work. Shortcut: <code>C</code>.</td>
+</tr>
+<tr>
+<td><strong>Insert</strong></td>
+<td>Inserts the change at the current timeline position and keeps the steps after it. Shortcut: <code>I</code>.</td>
+</tr>
+<tr>
+<td><strong>Abort</strong></td>
+<td>Cancels the edit and leaves the timeline untouched. Shortcut: <code>A</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stl-repair-dialog">STL repair dialog</h3>
+<p>When an imported STL has mesh problems, CaDoodle offers to fix it:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Yes, Fix It</strong></td>
+<td>Runs ADMesh to attempt an automatic repair. Requires the ADMesh plugin.</td>
+</tr>
+<tr>
+<td><strong>No</strong></td>
+<td>Imports the file as-is.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="custom-color-dialog">Custom color dialog</h3>
+<p>The shapes palette color picker includes a <strong>Custom color...</strong> button that
+opens a dialog with <strong>Use color</strong> and <strong>Cancel</strong>.</p>
+<h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
+<p>Every button above that has a shortcut is listed with its key binding in
+<a href="KeyboardShortcuts.html">Keyboard Shortcuts</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="getting-started.html" class="btn btn-neutral float-left" title="Getting Started"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="CSGOperations.html" class="btn btn-neutral float-right" title="CSG Operations (Hull, Intersect, XOR)">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/CaDoodleWebsite/cadoodlecad.github.io" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="getting-started.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="CSGOperations.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/vendor/babylon.js"></script>
+      <script src="../js/vendor/babylon.stlFileLoader.js"></script>
+      <script src="../js/stl-viewer.mjs" type="module"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://cadoodlecad.com/tutorial/UsingMCPServer.html" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Using the MCP Server - CaDoodle CAD</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/stl-viewer.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Using the MCP Server";
+        var mkdocs_page_input_path = "tutorial/UsingMCPServer.md";
+        var mkdocs_page_url = "/tutorial/UsingMCPServer.html";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> CaDoodle CAD
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../landing.html">About CaDoodle CAD</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorial</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="InterfaceGuide.html">Interface Guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="CSGOperations.html">CSG Operations (Hull, Intersect, XOR)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ExtrudeBend.html">Extrude and Bend</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="FilletChamfer.html">Fillet and Chamfer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="PatternCopy.html">Pattern Copy</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Mirror.html">Mirror</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Cruise.html">Cruise</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="RulerWorkplane.html">Ruler and Workplane</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="HideShow.html">Hide and Show</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="RobotLab.html">Robot Lab</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ConvertToExternalEditors.html">Convert to External Editors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ImportExport.html">Import and Export</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Timeline.html">Timeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="SettingsPage.html">Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="BreakUp.html">Break Into Parts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="SimplifyMesh.html">Simplify Mesh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="BezierLoft.html">Bezier Loft</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="KeyboardShortcuts.html">Keyboard Shortcuts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="TipsAndShortcuts.html">Tips & Shortcuts</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Using the MCP Server</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#enable-the-server">Enable the server</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#connect-an-mcp-client">Connect an MCP client</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#verify-the-connection-with-curl">Verify the connection with curl</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#available-workflows">Available workflows</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#access-and-trusted-code">Access and trusted code</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#troubleshooting">Troubleshooting</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="MCPScripting.html">Modeling and Scripts with MCP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Developer Information</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../developer/MCPReference.html">MCP API Reference</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="AddNewExampleObjects.html">Adding New Example Objects</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ThemeCustomization.html">Theme Customization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="PluginArchitecture.html">Plugin Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="CSGServer.html">CSG Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="where-are-my-files.html">Where Are My Files</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">CaDoodle CAD</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Tutorial</li>
+      <li class="breadcrumb-item active">Using the MCP Server</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/CaDoodleWebsite/cadoodlecad.github.io/edit/main/docs/docs/tutorial/UsingMCPServer.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="using-the-mcp-server">Using the MCP Server</h1>
+<p>CaDoodle's built-in Model Context Protocol (MCP) server lets a compatible AI
+client or script inspect and edit the active project. It supports modeling
+operations, project files, editable scripts, the timeline, the workplane,
+Robot Lab, camera control, and screenshots.</p>
+<p>Start here to connect a client. For complete tool arguments and results, use the
+<a href="../developer/MCPReference.html">MCP API reference</a>. For an end-to-end script
+workflow, see <a href="MCPScripting.html">Modeling and Scripts with MCP</a>.</p>
+<h2 id="enable-the-server">Enable the server</h2>
+<ol>
+<li>Open CaDoodle and create or open a project.</li>
+<li>Open <strong>Settings</strong>, then the <strong>Server</strong> tab.</li>
+<li>Find <strong>Model Context Protocol Server on port</strong> and note the displayed port.</li>
+<li>Select <strong>Start server</strong> and allow the server to start.</li>
+</ol>
+<p>The server is disabled by default. CaDoodle randomly selects its MCP port when
+it first starts and saves that port for subsequent launches. The port stays the
+same until you change it in <strong>Settings → Server</strong>, so use the port shown in your
+installation instead of assuming a fixed default. Settings accepts ports from
+1024 through 65000. If you change the port while the server is running, stop
+and start it again before reconnecting your client with the new port.</p>
+<p>The endpoint is:</p>
+<pre><code class="language-text">http://127.0.0.1:&lt;your-port&gt;/mcp
+</code></pre>
+<p>Use <strong>Streamable HTTP</strong> in your MCP client. This is an HTTP endpoint, rather
+than a command to launch a stdio server. Keep CaDoodle running while the client
+uses it. A browser navigation to <code>/mcp</code> sends a GET request and returns HTTP
+405; use an MCP client or POST requests instead.</p>
+<h2 id="connect-an-mcp-client">Connect an MCP client</h2>
+<p>Add a server named <code>cadoodle</code> in your client's MCP settings, choose its HTTP or
+Streamable HTTP transport, and enter the endpoint above. Client configuration
+formats differ; clients that use <code>mcpServers</code> and a <code>type: http</code> entry commonly
+accept the following structure:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;cadoodle&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:13220/mcp&quot;
+    }
+  }
+}
+</code></pre>
+<p>Replace <code>13220</code> with your configured port and check your client's configuration
+reference for its exact keys. No token is required. Connect or refresh the
+server's tools after updating CaDoodle so the client discovers new capabilities.</p>
+<p>For a first read-only check, ask the client to call <code>get_current_state</code>,
+<code>get_csgs</code>, and <code>get_operation_types</code>. The last tool returns the modeling
+operations supported by the running application and their parameter schemas.</p>
+<h2 id="verify-the-connection-with-curl">Verify the connection with curl</h2>
+<p>These examples use a POSIX shell and curl. Set the port to the one in Settings:</p>
+<pre><code class="language-sh">MCP_PORT=13220
+MCP_URL=&quot;http://127.0.0.1:${MCP_PORT}/mcp&quot;
+</code></pre>
+<p>Initialize the connection:</p>
+<pre><code class="language-sh">curl -i &quot;$MCP_URL&quot; \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  --data '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-03-26&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;curl-example&quot;,&quot;version&quot;:&quot;1.0&quot;}}}'
+</code></pre>
+<p>The response identifies the server as <code>cadoodle</code> and includes an
+<code>Mcp-Session-Id</code> header. The current implementation does not require that ID
+on subsequent requests. MCP clients should still handle the initialization
+sequence and session headers according to their transport implementation.</p>
+<p>Send the initialized notification, then discover tools:</p>
+<pre><code class="language-sh">curl -i &quot;$MCP_URL&quot; \
+  -H 'Content-Type: application/json' \
+  --data '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}'
+
+curl &quot;$MCP_URL&quot; \
+  -H 'Content-Type: application/json' \
+  --data '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;method&quot;:&quot;tools/list&quot;}'
+</code></pre>
+<p>The notification returns HTTP 202 with no response body. Read the current
+project state with a tool call:</p>
+<pre><code class="language-sh">curl &quot;$MCP_URL&quot; \
+  -H 'Content-Type: application/json' \
+  --data '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:3,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;get_current_state&quot;,&quot;arguments&quot;:{}}}'
+</code></pre>
+<p>Most tool results contain JSON encoded inside <code>result.content</code> text blocks.
+Read those blocks as well as <code>result.isError</code>; some older tools return an
+<code>error</code> field without setting <code>isError</code>. HTTP 200 alone does not establish that
+a modeling operation succeeded. <code>take_screenshot</code> also returns an MCP image
+block when capture succeeds. The <a href="../developer/MCPReference.html">API reference</a>
+explains response and error handling.</p>
+<h2 id="available-workflows">Available workflows</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Tools to start with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inspect geometry and selection</td>
+<td><code>get_current_state</code>, <code>get_csgs</code>, <code>get_selected</code></td>
+</tr>
+<tr>
+<td>Select objects</td>
+<td><code>select_csgs</code> (empty <code>names</code> clears selection)</td>
+</tr>
+<tr>
+<td>Discover and apply modeling operations</td>
+<td><code>get_operation_types</code>, <code>add_operation</code></td>
+</tr>
+<tr>
+<td>Edit dimensions and generated parameters</td>
+<td><code>get_parameters</code>, <code>set_parameter</code>, <code>set_bounds</code></td>
+</tr>
+<tr>
+<td>Find and insert palette shapes</td>
+<td><code>get_shapes_palette</code>, <code>add_shape_by_name</code></td>
+</tr>
+<tr>
+<td>Store, read, and edit project scripts</td>
+<td><code>submit_script_file</code>, <code>list_script_files</code>, <code>read_script_file</code>, <code>update_script_file</code></td>
+</tr>
+<tr>
+<td>Create, open, save, and export projects</td>
+<td><code>list_projects</code>, <code>new_project</code>, <code>open_project</code>, <code>save_project</code>, <code>export_project</code></td>
+</tr>
+<tr>
+<td>Control history</td>
+<td><code>undo</code>, <code>redo</code>, <code>set_timeline_position</code>, <code>unfreeze_timeline</code>, <code>remove_operation</code>, <code>regenerate</code></td>
+</tr>
+<tr>
+<td>Position the workplane</td>
+<td><code>get_workplane</code>, <code>set_workplane</code></td>
+</tr>
+<tr>
+<td>Discover Robot Lab choices</td>
+<td><code>get_robot_options</code></td>
+</tr>
+<tr>
+<td>Frame and capture a model</td>
+<td><code>move_camera</code>, <code>get_camera_state</code>, <code>take_screenshot</code></td>
+</tr>
+</tbody>
+</table>
+<p>The API controls modeling and project workflows. Theme changes, CSS reloads,
+file dialogs, and interactive mouse picking remain UI actions. Explicit poses
+replace mouse picks for operations such as Bézier loft.</p>
+<h2 id="access-and-trusted-code">Access and trusted code</h2>
+<p>The server binds to <code>127.0.0.1</code> and has no authentication. Processes that can
+reach its port can change the active project. Script submission and repository
+script imports execute code with CaDoodle's permissions. Project opening,
+exports, and screenshot paths refer to files on the computer running CaDoodle.</p>
+<p>Use trusted MCP clients and review scripts before submitting them. Avoid
+exposing this endpoint through a proxy, tunnel, or public port. Localhost binding
+is not an authorization boundary, and the server allows cross-origin HTTP
+requests. Disable the server in Settings when you no longer need access.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connection refused</td>
+<td>Confirm CaDoodle is running, <strong>Start server</strong> is selected, and the client uses the displayed port. Check the application log for a port conflict.</td>
+</tr>
+<tr>
+<td>HTTP 404</td>
+<td>Include <code>/mcp</code> in the URL.</td>
+</tr>
+<tr>
+<td>HTTP 405</td>
+<td>Use HTTP POST or a Streamable HTTP client. The optional GET/SSE listener is unavailable.</td>
+</tr>
+<tr>
+<td>Client expects a server command</td>
+<td>Choose an HTTP-capable MCP client or its HTTP transport setting.</td>
+</tr>
+<tr>
+<td>API or project is not ready</td>
+<td>Open a project, wait for loading or regeneration to finish, then retry.</td>
+</tr>
+<tr>
+<td>A tool is missing</td>
+<td>Refresh the client's tool list. Confirm the running CaDoodle version includes that tool; restarting an older binary will not add it.</td>
+</tr>
+<tr>
+<td>Operation parameters are rejected</td>
+<td>Read the operation's <code>inputSchema</code> from <code>get_operation_types</code>. Generated shape parameters belong in <code>set_parameter</code>.</td>
+</tr>
+<tr>
+<td>An object name or timeline index no longer works</td>
+<td>Read <code>get_csgs</code> and <code>get_current_state</code> again after changes. Indexes can shift when operations are removed or inserted.</td>
+</tr>
+<tr>
+<td>Script produces a pink cube</td>
+<td>Check the application log and script source. The kernel can substitute fallback geometry after script errors.</td>
+</tr>
+<tr>
+<td>Blender or FreeCAD export fails</td>
+<td>Install/configure the exporter through CaDoodle's UI and confirm its external application is available.</td>
+</tr>
+<tr>
+<td>Screenshot does not show an expected change</td>
+<td>Inspect geometry, use <code>move_camera</code> with <code>preset: "fit"</code>, and capture again after modeling completes.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="MCPScripting.html">Modeling and Scripts with MCP</a> for mutation examples and
+<a href="../developer/MCPReference.html">the API reference</a> for limitations and error
+semantics.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="TipsAndShortcuts.html" class="btn btn-neutral float-left" title="Tips & Shortcuts"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="MCPScripting.html" class="btn btn-neutral float-right" title="Modeling and Scripts with MCP">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/CaDoodleWebsite/cadoodlecad.github.io" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="TipsAndShortcuts.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="MCPScripting.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/vendor/babylon.js"></script>
+      <script src="../js/vendor/babylon.stlFileLoader.js"></script>
+      <script src="../js/stl-viewer.mjs" type="module"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
