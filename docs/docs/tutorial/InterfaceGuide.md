@@ -22,10 +22,10 @@ The dashboard is the first screen CaDoodle shows. It lists your existing
 |---|---|
 | <img src="../img/buttons/CADoodleHome.png" alt="Home icon" class="ui-button-icon"> **Home** | Returns to the dashboard so you can open another project. |
 | <img src="../img/buttons/newFile.png" alt="New Doodle icon" class="ui-button-icon"> **New Doodle** | Starts a new empty project without leaving the app. |
-| **Import** | Opens a file chooser for models and scripts. CaDoodle accepts STL, SVG, GROOVY, OBJ, 3MF, STEP, BLEND, FCStd, SCAD, ZIP, and other `.doodle` files. Imported files become shapes on the workspace. |
-| **Export...** | Opens the export window, described below. |
-| <img src="../img/buttons/newRobot.png" alt="Make Robot icon" class="ui-button-icon"> **Make Robot** | Opens Robot Lab, described below. |
-| **Settings** | Opens the settings window, described below. |
+| **Import** | Opens a file chooser for models and scripts. CaDoodle accepts STL, SVG, GROOVY, OBJ, 3MF, STEP, BLEND, FCStd, SCAD, ZIP, and other `.doodle` files. Imported files become shapes on the workspace. See [Import and Export](ImportExport.md). |
+| **Export...** | Opens the export window. See [Import and Export](ImportExport.md). |
+| <img src="../img/buttons/newRobot.png" alt="Make Robot icon" class="ui-button-icon"> **Make Robot** | Opens Robot Lab. See [Robot Lab](RobotLab.md). |
+| **Settings** | Opens the settings window. See [Settings](SettingsPage.md). |
 
 ### View controls
 
@@ -40,10 +40,10 @@ The dashboard is the first screen CaDoodle shows. It lists your existing
 
 |  |  |
 |---|---|
-| <img src="../img/buttons/ruler.png" alt="Ruler icon" class="ui-button-icon"> **Ruler Tool** | Places a ruler on the workspace for measuring. Shortcut: `R`. |
-| <img src="../img/buttons/Sketcher.png" alt="Workplane icon" class="ui-button-icon"> **Workplane Tool** | Places a workplane anywhere in the scene. Shortcut: `W`. |
-| <img src="../img/buttons/workplaneToObject.png" alt="Object Workplane icon" class="ui-button-icon"> **Object Workplane** | Moves the workplane onto the selected shape's surface. Shortcut: `E`. |
-| <img src="../img/buttons/drop.png" alt="Drop To Workplane icon" class="ui-button-icon"> **Drop To Workplane** | Drops the selected shapes down onto the workplane. Shortcut: `D`. |
+| <img src="../img/buttons/ruler.png" alt="Ruler icon" class="ui-button-icon"> **Ruler Tool** | Places a ruler on the workspace for measuring. Shortcut: `R`. See [Ruler and Workplane](RulerWorkplane.md). |
+| <img src="../img/buttons/Sketcher.png" alt="Workplane icon" class="ui-button-icon"> **Workplane Tool** | Places a workplane anywhere in the scene. Shortcut: `W`. See [Ruler and Workplane](RulerWorkplane.md). |
+| <img src="../img/buttons/workplaneToObject.png" alt="Object Workplane icon" class="ui-button-icon"> **Object Workplane** | Moves the workplane onto the selected shape's surface. Shortcut: `E`. See [Ruler and Workplane](RulerWorkplane.md). |
+| <img src="../img/buttons/drop.png" alt="Drop To Workplane icon" class="ui-button-icon"> **Drop To Workplane** | Drops the selected shapes down onto the workplane. Shortcut: `D`. See [Ruler and Workplane](RulerWorkplane.md). |
 | <img src="../img/buttons/search.png" alt="Search icon" class="ui-button-icon"> **Search** | Turns the shapes palette into a text field so you can filter shapes by name instead of browsing the grid. |
 
 ### Editing (Advanced mode)
@@ -56,18 +56,18 @@ selected.
 |---|---|
 | <img src="../img/buttons/breakUp.png" alt="Break into parts icon" class="ui-button-icon"> **Break into parts** | Separates disconnected pieces of a mesh or group into individually selectable objects. See [Break Into Parts](BreakUp.md). |
 | <img src="../img/buttons/simplify.png" alt="Simplify mesh icon" class="ui-button-icon"> **Simplify mesh** | Reduces mesh detail on selected objects. See [Simplify Mesh](SimplifyMesh.md). |
-| <img src="../img/buttons/Script-Tab-Blender.png" alt="Blender icon" class="ui-button-icon"> **Convert Object to Blender** | Hands the selected object to Blender for further editing. Requires the Blender plugin. |
-| <img src="../img/buttons/Script-Tab-FreeCAD.png" alt="FreeCAD icon" class="ui-button-icon"> **Convert Object to FreeCAD** | Hands the selected object to FreeCAD for further editing. Requires the FreeCAD plugin. |
-| <img src="../img/buttons/Script-Tab-OpenSCAD.png" alt="OpenSCAD icon" class="ui-button-icon"> **Convert Object to OpenSCAD** | Hands the selected object to OpenSCAD for further editing. Requires the OpenSCAD plugin. |
-| <img src="../img/buttons/hull.png" alt="Hull icon" class="ui-button-icon"> **Hull** | Builds the convex hull of the selected shapes. |
-| <img src="../img/buttons/intersect.png" alt="Intersect icon" class="ui-button-icon"> **Intersect** | Groups the selected shapes with an AND operation, keeping only shared volume. |
-| <img src="../img/buttons/xor.png" alt="XOR icon" class="ui-button-icon"> **Symmetric Difference (XOR)** | Groups the selected shapes with an XOR operation. |
-| <img src="../img/buttons/bend.png" alt="Bend icon" class="ui-button-icon"> **Bend (Sweep) Selected Surface** | Bends a selected face along a curve. |
-| <img src="../img/buttons/extrude.png" alt="Extrude icon" class="ui-button-icon"> **Extrude Selected Surface** | Extrudes a selected face into a solid. |
-| <img src="../img/buttons/fillet.png" alt="Fillet icon" class="ui-button-icon"> **Fillet or Chamfer** | Rounds or bevels the edges of a shape. |
-| <img src="../img/buttons/distribute.png" alt="Pattern Copy icon" class="ui-button-icon"> **Pattern Copy (Linear / Hexagonal)** | Copies the selected shapes in a line, or arranges them in a hexagonal layout. |
-| <img src="../img/buttons/boltHolePattern.png" alt="Circular Pattern icon" class="ui-button-icon"> **Circular Pattern** | Copies the selected shapes around a center point. Set the count in the shape's settings. |
-| <img src="../img/buttons/boltHolePattern.png" alt="Bolt Hole icon" class="ui-button-icon"> **Bolt Hole** | Arranges hole shapes radially around the selection the way bolt holes appear on a flange. |
+| <img src="../img/buttons/Script-Tab-Blender.png" alt="Blender icon" class="ui-button-icon"> **Convert Object to Blender** | Hands the selected object to Blender for further editing. Requires the Blender plugin. See [Convert to External Editors](ConvertToExternalEditors.md). |
+| <img src="../img/buttons/Script-Tab-FreeCAD.png" alt="FreeCAD icon" class="ui-button-icon"> **Convert Object to FreeCAD** | Hands the selected object to FreeCAD for further editing. Requires the FreeCAD plugin. See [Convert to External Editors](ConvertToExternalEditors.md). |
+| <img src="../img/buttons/Script-Tab-OpenSCAD.png" alt="OpenSCAD icon" class="ui-button-icon"> **Convert Object to OpenSCAD** | Hands the selected object to OpenSCAD for further editing. Requires the OpenSCAD plugin. See [Convert to External Editors](ConvertToExternalEditors.md). |
+| <img src="../img/buttons/hull.png" alt="Hull icon" class="ui-button-icon"> **Hull** | Builds the convex hull of the selected shapes. See [CSG Operations](CSGOperations.md). |
+| <img src="../img/buttons/intersect.png" alt="Intersect icon" class="ui-button-icon"> **Intersect** | Groups the selected shapes with an AND operation, keeping only shared volume. See [CSG Operations](CSGOperations.md). |
+| <img src="../img/buttons/xor.png" alt="XOR icon" class="ui-button-icon"> **Symmetric Difference (XOR)** | Groups the selected shapes with an XOR operation. See [CSG Operations](CSGOperations.md). |
+| <img src="../img/buttons/bend.png" alt="Bend icon" class="ui-button-icon"> **Bend (Sweep) Selected Surface** | Bends a selected face along a curve. See [Extrude and Bend](ExtrudeBend.md). |
+| <img src="../img/buttons/extrude.png" alt="Extrude icon" class="ui-button-icon"> **Extrude Selected Surface** | Extrudes a selected face into a solid. See [Extrude and Bend](ExtrudeBend.md). |
+| <img src="../img/buttons/fillet.png" alt="Fillet icon" class="ui-button-icon"> **Fillet or Chamfer** | Rounds or bevels the edges of a shape. See [Fillet and Chamfer](FilletChamfer.md). |
+| <img src="../img/buttons/distribute.png" alt="Pattern Copy icon" class="ui-button-icon"> **Pattern Copy (Linear / Hexagonal)** | Copies the selected shapes in a line, or arranges them in a hexagonal layout. See [Pattern Copy and Bolt Hole](PatternCopy.md). |
+| <img src="../img/buttons/boltHolePattern.png" alt="Circular Pattern icon" class="ui-button-icon"> **Circular Pattern** | Copies the selected shapes around a center point. Set the count in the shape's settings. See [Pattern Copy and Bolt Hole](PatternCopy.md). |
+| <img src="../img/buttons/boltHolePattern.png" alt="Bolt Hole icon" class="ui-button-icon"> **Bolt Hole** | Arranges hole shapes radially around the selection the way bolt holes appear on a flange. See [Pattern Copy and Bolt Hole](PatternCopy.md). |
 | <img src="../img/buttons/bezier-loft.png" alt="Bezier Loft icon" class="ui-button-icon"> **Bezier Loft** | Builds a curved transition between two shape surfaces. See [Bezier Loft](BezierLoft.md). |
 
 ### Object operations
@@ -78,11 +78,11 @@ selected.
 | <img src="../img/buttons/ungroup.png" alt="Ungroup icon" class="ui-button-icon"> **Ungroup** | Splits a group back into its constituent objects. Shortcut: `Ctrl` + `Shift` + `G`. |
 | <img src="../img/buttons/holes.png" alt="Hole icon" class="ui-button-icon"> **Hole** | Marks the selected shape as a hole so it subtracts from solids it is grouped with. Shortcut: `H`. |
 | <img src="../img/buttons/align.png" alt="Align icon" class="ui-button-icon"> **Align** | Snaps shapes into aligned positions along axes. Shortcut: `L`. See [Tips & Shortcuts](TipsAndShortcuts.md). |
-| <img src="../img/buttons/mirror.png" alt="Mirror icon" class="ui-button-icon"> **Mirror** | Mirrors the selection. Shortcut: `M`. |
-| <img src="../img/buttons/magnet.png" alt="Cruise icon" class="ui-button-icon"> **Cruise** | Seats the selection on the workplane so you can start modeling on top of it. Shortcut: `C`. |
+| <img src="../img/buttons/mirror.png" alt="Mirror icon" class="ui-button-icon"> **Mirror** | Mirrors the selection. Shortcut: `M`. See [Mirror](Mirror.md). |
+| <img src="../img/buttons/magnet.png" alt="Cruise icon" class="ui-button-icon"> **Cruise** | Seats the selection on the workplane so you can start modeling on top of it. Shortcut: `C`. See [Cruise](Cruise.md). |
 | <img src="../img/buttons/lock.png" alt="Lock icon" class="ui-button-icon"> **Lock Changes** | Locks the selected shapes so they cannot be moved or edited. The icon toggles between locked and unlocked. Shortcut: `Ctrl` + `L`. |
-| <img src="../img/buttons/darkBulb.png" alt="Hide icon" class="ui-button-icon"> **Hide** | Hides the selected shapes. Shortcut: `Ctrl` + `H`. |
-| <img src="../img/buttons/darkBulb.png" alt="Show Hidden Shapes icon" class="ui-button-icon"> **Show Hidden Shapes** | Brings hidden shapes back, or reveals everything with **Show All**. Shortcut: `Ctrl` + `Shift` + `H`. |
+| <img src="../img/buttons/darkBulb.png" alt="Hide icon" class="ui-button-icon"> **Hide** | Hides the selected shapes. Shortcut: `Ctrl` + `H`. See [Hide and Show](HideShow.md). |
+| <img src="../img/buttons/darkBulb.png" alt="Show Hidden Shapes icon" class="ui-button-icon"> **Show Hidden Shapes** | Brings hidden shapes back, or reveals everything with **Show All**. Shortcut: `Ctrl` + `Shift` + `H`. See [Hide and Show](HideShow.md). |
 | <img src="../img/buttons/copy.png" alt="Copy icon" class="ui-button-icon"> **Copy** / <img src="../img/buttons/paste.png" alt="Paste icon" class="ui-button-icon"> **Paste** | Duplicate the selection and paste a copy. Shortcuts: `Ctrl` + `C`, `Ctrl` + `V`. |
 | <img src="../img/buttons/trash.png" alt="Delete icon" class="ui-button-icon"> **Delete** | Removes the selection. Shortcut: `Backspace` or `Delete`. |
 | <img src="../img/buttons/back.png" alt="Undo icon" class="ui-button-icon"> **Undo** / <img src="../img/buttons/forward.png" alt="Redo icon" class="ui-button-icon"> **Redo** | Step backward and forward through the timeline. Shortcuts: `Ctrl` + `Z`, `Ctrl` + `Y`. |
@@ -92,13 +92,13 @@ selected.
 |  |  |
 |---|---|
 | <img src="../img/buttons/drawerOpen.png" alt="Drawer icon" class="ui-button-icon"> **Shapes palette drawer** | Opens and closes the shapes palette drawer. The icon flips when the drawer opens or closes. |
-| <img src="../img/buttons/drawerOpen.png" alt="Timeline icon" class="ui-button-icon"> **Timeline** | Opens the timeline panel listing every step of the project. Click a step to inspect the model at that point; move the cursor to branch from it. |
+| <img src="../img/buttons/drawerOpen.png" alt="Timeline icon" class="ui-button-icon"> **Timeline** | Opens the timeline panel listing every step of the project. Click a step to inspect the model at that point; move the cursor to branch from it. See [Timeline](Timeline.md). |
 | <img src="../img/buttons/tree.png" alt="Component Tree icon" class="ui-button-icon"> **Component Tree** | Opens the component tree, a hierarchical list of the objects in the project. Each entry has its own visibility toggle. |
 | <img src="../img/buttons/robot-3.png" alt="Robot Lab icon" class="ui-button-icon"> **Robot Lab** | Opens the Robot Lab panel, described below. |
 
 ## Robot Lab
 
-Robot Lab assembles a wheeled robot from the shapes on your workspace.
+Robot Lab assembles a wheeled robot from the shapes on your workspace. See [Robot Lab](RobotLab.md).
 
 |  |  |
 |---|---|
@@ -135,7 +135,7 @@ See [Using the MCP Server](UsingMCPServer.md) for setup details.
 
 |  |  |
 |---|---|
-| <img src="../img/buttons/export-button.png" alt="Export icon" class="ui-button-icon"> **Export...** | Writes the model to the formats you choose, including STL and project source. Blender and FreeCAD formats require their plugins. |
+| <img src="../img/buttons/export-button.png" alt="Export icon" class="ui-button-icon"> **Export...** | Writes the model to the formats you choose, including STL and project source. Blender and FreeCAD formats require their plugins. See [Import and Export](ImportExport.md). |
 
 ## Pop-up dialogs
 

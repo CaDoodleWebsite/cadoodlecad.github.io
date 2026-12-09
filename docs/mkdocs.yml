@@ -27,6 +27,19 @@ nav:
   - Tutorial:
     - Getting Started: tutorial/getting-started.md
     - Interface Guide: tutorial/InterfaceGuide.md
+    - CSG Operations (Hull, Intersect, XOR): tutorial/CSGOperations.md
+    - Extrude and Bend: tutorial/ExtrudeBend.md
+    - Fillet and Chamfer: tutorial/FilletChamfer.md
+    - Pattern Copy and Bolt Hole: tutorial/PatternCopy.md
+    - Mirror: tutorial/Mirror.md
+    - Cruise: tutorial/Cruise.md
+    - Ruler and Workplane: tutorial/RulerWorkplane.md
+    - Hide and Show: tutorial/HideShow.md
+    - Robot Lab: tutorial/RobotLab.md
+    - Convert to External Editors: tutorial/ConvertToExternalEditors.md
+    - Import and Export: tutorial/ImportExport.md
+    - Timeline: tutorial/Timeline.md
+    - Settings: tutorial/SettingsPage.md
     - Break Into Parts: tutorial/BreakUp.md
     - Simplify Mesh: tutorial/SimplifyMesh.md
     - Bezier Loft: tutorial/BezierLoft.md
