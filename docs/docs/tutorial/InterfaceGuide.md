@@ -65,9 +65,8 @@ selected.
 | <img src="../img/buttons/bend.png" alt="Bend icon" class="ui-button-icon"> **Bend (Sweep) Selected Surface** | Bends a selected face along a curve. See [Extrude and Bend](ExtrudeBend.md). |
 | <img src="../img/buttons/extrude.png" alt="Extrude icon" class="ui-button-icon"> **Extrude Selected Surface** | Extrudes a selected face into a solid. See [Extrude and Bend](ExtrudeBend.md). |
 | <img src="../img/buttons/fillet.png" alt="Fillet icon" class="ui-button-icon"> **Fillet or Chamfer** | Rounds or bevels the edges of a shape. See [Fillet and Chamfer](FilletChamfer.md). |
-| <img src="../img/buttons/distribute.png" alt="Pattern Copy icon" class="ui-button-icon"> **Pattern Copy (Linear / Hexagonal)** | Copies the selected shapes in a line, or arranges them in a hexagonal layout. See [Pattern Copy and Bolt Hole](PatternCopy.md). |
-| <img src="../img/buttons/boltHolePattern.png" alt="Circular Pattern icon" class="ui-button-icon"> **Circular Pattern** | Copies the selected shapes around a center point. Set the count in the shape's settings. See [Pattern Copy and Bolt Hole](PatternCopy.md). |
-| <img src="../img/buttons/boltHolePattern.png" alt="Bolt Hole icon" class="ui-button-icon"> **Bolt Hole** | Arranges hole shapes radially around the selection the way bolt holes appear on a flange. See [Pattern Copy and Bolt Hole](PatternCopy.md). |
+| <img src="../img/buttons/distribute.png" alt="Pattern Copy icon" class="ui-button-icon"> **Pattern Copy (Linear / Hexagonal)** | Copies the selected shapes in a line, or arranges them in a hexagonal layout. See [Pattern Copy](PatternCopy.md). |
+| <img src="../img/buttons/boltHolePattern.png" alt="Circular Pattern icon" class="ui-button-icon"> **Circular Pattern** | Copies the selected shapes around a center point. Set the count in the shape's settings. See [Pattern Copy](PatternCopy.md). |
 | <img src="../img/buttons/bezier-loft.png" alt="Bezier Loft icon" class="ui-button-icon"> **Bezier Loft** | Builds a curved transition between two shape surfaces. See [Bezier Loft](BezierLoft.md). |
 
 ### Object operations

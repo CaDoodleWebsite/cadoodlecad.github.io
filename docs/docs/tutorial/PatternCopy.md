@@ -1,4 +1,4 @@
-# Pattern Copy and Bolt Hole
+# Pattern Copy
 
 These buttons duplicate shapes in a regular arrangement, which is how you
 build rows of fasteners, gear teeth, or repeating features.
@@ -22,16 +22,6 @@ staggered rows, like perforations or a bolt circle grid.
 **Circular Pattern** copies the selected shapes around a center point. Set
 the number of copies in the shape's settings. The copies are distributed
 evenly around a full circle.
-
-## Bolt Hole
-
-**Bolt Hole** arranges hole shapes radially around the selection the way bolt
-holes appear on a flange or mounting plate. Select the hole shapes you want
-repeated, then click **Bolt Hole** to place copies around the circle.
-
-1. Create a hole shape (or select existing holes).
-2. Click **Bolt Hole**.
-3. Adjust the radius and count in the shape's settings.
 
 ## Notes
 
