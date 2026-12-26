@@ -4,6 +4,11 @@ The three convert buttons hand the selected object to Blender, FreeCAD, or
 OpenSCAD for further editing. Each converter needs its plugin installed; see
 [Plugin Architecture](PluginArchitecture.md) for setup.
 
+To edit selected geometry with Groovy inside your project's timeline instead,
+use [Convert to Bowler script](BowlerScript.md), next to OpenSCAD in Advanced
+mode. It requires no external plugin and preserves your script edits when the
+project regenerates.
+
 ## How to use them
 
 1. Select the object you want to convert.

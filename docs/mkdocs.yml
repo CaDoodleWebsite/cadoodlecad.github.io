@@ -37,6 +37,7 @@ nav:
     - Hide and Show: tutorial/HideShow.md
     - Robot Lab: tutorial/RobotLab.md
     - Convert to External Editors: tutorial/ConvertToExternalEditors.md
+    - Convert to Bowler script: tutorial/BowlerScript.md
     - Import and Export: tutorial/ImportExport.md
     - Timeline: tutorial/Timeline.md
     - Settings: tutorial/SettingsPage.md
