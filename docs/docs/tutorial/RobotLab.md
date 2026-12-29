@@ -36,6 +36,20 @@ limb's base reference is adjusted to compensate for the new robot frame.
 The existing fiducial hole moves to the new location instead of leaving another
 fiducial behind.
 
+The new location is saved in the original **Make Robot** operation. The project
+regenerates from that operation, including later groups, so an existing cutout
+updates to the new location. A save is requested after regeneration.
+
+## Cut the fiducial into the base
+
+The fiducial is a selectable hole object created by **Make Robot**. Its object
+name comes from that operation and stays the same when the project regenerates.
+It is movement- and resize-locked, so use **Make Robot** to reposition it.
+
+Select the fiducial and the base, then use **Group** to subtract the three-pin
+cutout. The hole becomes a hidden group member. The grouped base remains
+movable, while its fixed-size features prevent resizing the cutout.
+
 ## Preview dimensions
 
 The preview contains three **ElecFreakPin RoundRound** vitamin parts. Their
@@ -50,23 +64,18 @@ centers form an L at these coordinates in the placement frame:
 Each pin's Z midpoint lies on the placement surface. The preview follows the
 surface orientation, including when the surface is tilted.
 
-The three pins form one **hole visualizer** in the robot's body parts. It is
-generated whenever the robot is loaded or its body CAD is rebuilt, including
-robots loaded from XML that have never had a placement operation.
-
-The visualizer follows the robot's stored transform. Use **Make Robot** to
-change its location instead of moving or resizing it as an independent shape.
-It stays attached when the robot moves and is regenerated from that transform
-when the robot is reopened.
+The three pins form one named **hole object** in the project. **Make Robot**
+recreates it during regeneration using the location stored in that operation.
+It stays attached when the robot moves.
 
 ## Cancel, undo, and save
 
 Press **Esc** or cancel placement to keep the previous fiducial. If you just
 created the robot, canceling placement leaves it as a robot.
 
-Confirming placement adds **Set Robot Fiducial** to the [timeline](Timeline.md).
-This operation saves the frame change, rather than a separate marker mesh, and
-can be undone to restore the previous fiducial location.
+Confirming placement updates **Make Robot** in the [timeline](Timeline.md)
+instead of adding another placement operation. Saving and reopening the project
+retains the fiducial location and its stable object name.
 
 ## Robot Lab tabs
 
