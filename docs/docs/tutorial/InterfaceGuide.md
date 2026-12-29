@@ -24,7 +24,7 @@ The dashboard is the first screen CaDoodle shows. It lists your existing
 | <img src="../img/buttons/newFile.png" alt="New Doodle icon" class="ui-button-icon"> **New Doodle** | Starts a new empty project without leaving the app. |
 | **Import** | Opens a file chooser for models and scripts. CaDoodle accepts STL, SVG, GROOVY, OBJ, 3MF, STEP, BLEND, FCStd, SCAD, ZIP, and other `.doodle` files. Imported files become shapes on the workspace. See [Import and Export](ImportExport.md). |
 | **Export...** | Opens the export window. See [Import and Export](ImportExport.md). |
-| <img src="../img/buttons/newRobot.png" alt="Make Robot icon" class="ui-button-icon"> **Make Robot** | Opens Robot Lab. See [Robot Lab](RobotLab.md). |
+| <img src="../img/buttons/newRobot.png" alt="Make Robot icon" class="ui-button-icon"> **Make Robot** | Creates a robot from the selected object and starts fiducial placement. For an existing robot, repositions its fiducial. See [Robot Lab](RobotLab.md). |
 | **Settings** | Opens the settings window. See [Settings](SettingsPage.md). |
 
 ### View controls
@@ -101,11 +101,13 @@ Robot Lab assembles a wheeled robot from the shapes on your workspace. See [Robo
 
 |  |  |
 |---|---|
-| <img src="../img/buttons/newRobot.png" alt="Make Robot icon" class="ui-button-icon"> **Make Robot** | Builds the robot from the shapes you placed on the workspace. |
+| <img src="../img/buttons/newRobot.png" alt="Make Robot icon" class="ui-button-icon"> **Make Robot** | Creates a robot from the selected object and starts fiducial placement, or repositions the fiducial of a selected robot. |
 
-Pick a body and a head style from the option buttons in the panel, then
-click **Make Robot**. The limb options appear as buttons; each shows the
-wheels or legs it will attach.
+Select a body object and click **Make Robot**, then click a surface of that
+body to place the fiducial. Select an existing robot and use the same button
+to reposition its fiducial while keeping the body and limbs in place. See the
+[placement and cancellation steps](RobotLab.md#create-a-robot-and-place-its-fiducial).
+The limb options appear as buttons; each shows the wheels or legs it will attach.
 
 ## Settings
 
