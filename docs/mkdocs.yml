@@ -36,6 +36,7 @@ nav:
     - Ruler and Workplane: tutorial/RulerWorkplane.md
     - Hide and Show: tutorial/HideShow.md
     - Robot Lab: tutorial/RobotLab.md
+    - Calibration Stand: tutorial/CalibrationStand.md
     - Convert to External Editors: tutorial/ConvertToExternalEditors.md
     - Convert to Bowler script: tutorial/BowlerScript.md
     - Import and Export: tutorial/ImportExport.md

@@ -79,7 +79,8 @@ retains the fiducial location and its stable object name.
 
 ## Robot Lab tabs
 
-- **Main page**: the **Make Robot** button, controller and capability information,
+- **Main page**: **Make Robot** and, when a robot is selected,
+  [**Calibration Stand**](CalibrationStand.md), controller and capability information,
   and buttons for selecting installed devices.
 - **Parts options**: add controllers, wheels, legs, and arms after choosing a robot.
 - **Robot Scripts**: work with the robot's scripts and their diagnostics.
