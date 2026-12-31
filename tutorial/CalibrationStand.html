@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://cadoodlecad.com/tutorial/CalibrationStand.html" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Calibration Stand - CaDoodle CAD</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/stl-viewer.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Calibration Stand";
+        var mkdocs_page_input_path = "tutorial/CalibrationStand.md";
+        var mkdocs_page_url = "/tutorial/CalibrationStand.html";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> CaDoodle CAD
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../landing.html">About CaDoodle CAD</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorial</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting Started</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="InterfaceGuide.html">Interface Guide</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="CSGOperations.html">CSG Operations (Hull, Intersect, XOR)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ExtrudeBend.html">Extrude and Bend</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="FilletChamfer.html">Fillet and Chamfer</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="PatternCopy.html">Pattern Copy</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Mirror.html">Mirror</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Cruise.html">Cruise</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="RulerWorkplane.html">Ruler and Workplane</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="HideShow.html">Hide and Show</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="RobotLab.html">Robot Lab</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Calibration Stand</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#create-a-stand">Create a stand</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#parts-and-dimensions">Parts and dimensions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#adjust-a-connection">Adjust a connection</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ConvertToExternalEditors.html">Convert to External Editors</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="BowlerScript.html">Convert to Bowler script</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ImportExport.html">Import and Export</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="Timeline.html">Timeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="SettingsPage.html">Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="BreakUp.html">Break Into Parts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="SimplifyMesh.html">Simplify Mesh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="BezierLoft.html">Bezier Loft</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="KeyboardShortcuts.html">Keyboard Shortcuts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="TipsAndShortcuts.html">Tips & Shortcuts</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="UsingMCPServer.html">Using the MCP Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="MCPScripting.html">Modeling and Scripts with MCP</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Developer Information</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../developer/MCPReference.html">MCP API Reference</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="AddNewExampleObjects.html">Adding New Example Objects</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="ThemeCustomization.html">Theme Customization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="PluginArchitecture.html">Plugin Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="CSGServer.html">CSG Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="where-are-my-files.html">Where Are My Files</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">CaDoodle CAD</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Tutorial</li>
+      <li class="breadcrumb-item active">Calibration Stand</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/CaDoodleWebsite/cadoodlecad.github.io/edit/main/docs/docs/tutorial/CalibrationStand.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="calibration-stand">Calibration Stand</h1>
+<p>Create a stand for a selected robot with supports at its base fiducial and limb
+endpoints. The stand uses separate parts, including curved connections that you
+can adjust individually.</p>
+<p><img alt="Calibration Stand button" src="../img/buttons/calibrationStand.png" /></p>
+<h2 id="create-a-stand">Create a stand</h2>
+<ol>
+<li>Open <strong>Robot Lab</strong> from the side drawer and select a robot.</li>
+<li>Open the first Robot Lab tab, the main page.</li>
+<li>Click <strong>Calibration Stand</strong>, next to <strong>Make Robot</strong>.</li>
+<li>Inspect the stand from the side and above before making adjustments or exporting.</li>
+</ol>
+<p>The button is hidden when no robot is selected. Selecting an ordinary shape is
+not enough: use <a href="RobotLab.html">Make Robot</a> to create a robot first.</p>
+<p>If the selected robot already has a stand, the button regenerates the model from
+that stand operation instead of creating another one. Existing curve edits are
+retained. Stand parts are excluded from physics simulations and hidden while simulation
+is running. Their previous visibility is restored when simulation stops.</p>
+<p>Each stand has its own numbered parts so you can distinguish it from other stands
+in the same project.</p>
+<h2 id="parts-and-dimensions">Parts and dimensions</h2>
+<p>All dimensions below are in millimeters.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Initial geometry and placement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base cube</td>
+<td>20 × 20 × 20; centered in X and Y on the robot's overall bounds, with its bottom on the ground at Z = 0</td>
+</tr>
+<tr>
+<td>Base fiducial block</td>
+<td>16 × 16 × 8; placed at the robot's base fiducial, with the displayed fiducial holes cut into it</td>
+</tr>
+<tr>
+<td>Limb supports</td>
+<td>Paraboloid supports, 11 in base diameter and 8 tall, at the limb fiducials; each has an ElecFreakPin cutout</td>
+</tr>
+<tr>
+<td>Curved connections</td>
+<td>Individual Bezier lofts joining the supports to their nearest base-cube faces</td>
+</tr>
+</tbody>
+</table>
+<p>The base's X/Y position accounts for the complete robot, not just the selected body
+part. Its bottom stays on the ground when the robot moves. Check the clearance around low limbs and between neighboring supports.
+Each limb cone starts on the ground. After its tip is removed, the truncated cone
+is stretched only in Z back to its original 8 mm height, keeping its 11 mm base
+diameter. For placement, its truncated top is moved to local Z = 0 and aligned
+with the fiducial's center plane, halfway along the pin. The cone surrounds the
+pin's outer half instead of touching only its end. The wide base sits 8 mm behind
+the center plane and is the attachment face for the connection to the cube.
+The pin cutout stays at its registered hardware pose and original dimensions.</p>
+<h2 id="adjust-a-connection">Adjust a connection</h2>
+<p>Select a generated <strong>loft</strong>, rather than the cube or a support, to edit that
+connection's curve controls. Each loft has its own controls; adjusting one
+connection does not adjust the others. The controls are saved with the project.</p>
+<p>When robot edits regenerate the stand, each limb keeps its adjusted connection.
+Each handle moves with its attachment point while keeping its edited offset, so
+the preferred path stays relatively stable as the robot changes. Check clearances
+again after large pose or geometry changes.</p>
+<p>Initially, the curve handles follow the attachment surfaces' normals, meaning
+the directions perpendicular to those surfaces. Their initial lengths use the
+distance between the connection endpoints. Inspect these initial curves before
+printing, especially where the nearest cube face produces a tight turn.</p>
+<p>Adjust one connection at a time and check it from several angles. Leave clearance
+around pin holes and robot parts, and avoid bends that fold back through the
+stand. Smooth-looking curves do not by themselves guarantee enough material
+around a hole or a printable connection.</p>
+<p>The stand joins overlapping sections of a curved connection into one solid while
+keeping the saved handle positions. Increasing that connection's slice count
+gives a finer approximation of the curve and creates more geometry.</p>
+<p>If a connection cannot be generated, the cube, fiducial block, and limb supports
+remain visible. Other connections are still generated, and the failed connection
+is identified in the application log.</p>
+<p>For general background on curved connections, see <a href="BezierLoft.html">Bezier Loft</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="RobotLab.html" class="btn btn-neutral float-left" title="Robot Lab"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="ConvertToExternalEditors.html" class="btn btn-neutral float-right" title="Convert to External Editors">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/CaDoodleWebsite/cadoodlecad.github.io" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="RobotLab.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="ConvertToExternalEditors.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/vendor/babylon.js"></script>
+      <script src="../js/vendor/babylon.stlFileLoader.js"></script>
+      <script src="../js/stl-viewer.mjs" type="module"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
